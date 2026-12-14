@@ -1,0 +1,18 @@
+# Guias internos de trabalho (ficam só na máquina local)
+CLAUDE.md
+auditoria-seguranca.md
+licoes-aprendidas.md
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores e ferramentas
+.vscode/
+.idea/
+.claude/
+
+# Dependências e logs
+node_modules/
+*.log

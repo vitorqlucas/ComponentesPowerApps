@@ -1,0 +1,163 @@
+/* =========================================================
+   Design tokens — Componentes Power Apps · Arcadis
+   Conceito: catálogo de peças técnicas. Papel técnico, grafite e
+   o laranja Arcadis como acento. Contrastes conferidos (WCAG AA):
+   - texto #22252A sobre #F6F7F8 ≈ 14:1
+   - texto suave #5B6470 sobre #FFFFFF ≈ 6,0:1
+   - laranja-700 #B04708 com texto branco ≈ 5,6:1 (botão primário claro)
+   - laranja-500 #E4610F com texto #16181B ≈ 5,1:1 (botão primário escuro)
+   - #E4610F sobre branco ≈ 3,5:1 → só para elementos gráficos e foco
+   ========================================================= */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Escala do laranja Arcadis (#E4610F = 500) */
+  --laranja-50: #FDF1E8;
+  --laranja-100: #FBDDC8;
+  --laranja-200: #F6BA90;
+  --laranja-300: #F09659;
+  --laranja-400: #EA7B33;
+  --laranja-500: #E4610F;
+  --laranja-600: #C9540C;
+  --laranja-700: #B04708;
+  --laranja-800: #8A3806;
+  --laranja-900: #5E2604;
+
+  /* Neutros */
+  --papel: #F6F7F8;
+  --branco: #FFFFFF;
+  --linha: #D9DCE0;
+  --linha-forte: #BFC4CA;
+  --aco: #5B6470;
+  --grafite: #22252A;
+
+  /* Estados */
+  --verde-sucesso: #1F7A4D;
+  --vermelho-erro: #B3261E;
+  --ambar-aviso: #9A6212;
+
+  /* Tipografia */
+  --fonte-texto: 'Archivo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fonte-codigo: 'JetBrains Mono', Consolas, 'Cascadia Mono', monospace;
+  --t-xs: 0.75rem;     /* 12 */
+  --t-sm: 0.8125rem;   /* 13 */
+  --t-base: 0.9375rem; /* 15 */
+  --t-md: 1rem;        /* 16 */
+  --t-lg: 1.125rem;    /* 18 */
+  --t-xl: 1.75rem;     /* 28 */
+  --t-2xl: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+
+  /* Raios por hierarquia (não um raio único para tudo) */
+  --r-prancha: 2px;
+  --r-chip: 4px;
+  --r-controle: 6px;
+  --r-card: 6px;
+  --r-dialogo: 8px;
+
+  --largura: 1240px;
+  --altura-topo: 64px;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --fundo: var(--papel);
+  --superficie: var(--branco);
+  --superficie-2: #EEF0F2;
+  --texto: var(--grafite);
+  --texto-suave: var(--aco);
+  --borda: var(--linha);
+  --borda-forte: var(--linha-forte);
+  --acento: var(--laranja-500);
+  --acento-texto: var(--laranja-700);
+  --acento-suave: var(--laranja-50);
+  --botao-fundo: var(--laranja-700);
+  --botao-fundo-hover: var(--laranja-800);
+  --botao-texto: #FFFFFF;
+  --invertido-fundo: var(--grafite);
+  --invertido-texto: #FFFFFF;
+  --foco: var(--laranja-500);
+  --sucesso: var(--verde-sucesso);
+  --erro: var(--vermelho-erro);
+  --erro-suave: #FCEDEC;
+  --aviso: var(--ambar-aviso);
+
+  --prancha-fundo: #EDEFF1;
+  --grade-fina: rgba(34, 37, 42, 0.06);
+  --grade-forte: rgba(34, 37, 42, 0.12);
+
+  --codigo-fundo: #1B1E22;
+  --codigo-barra: #22262B;
+  --codigo-borda: #2E3237;
+  --codigo-texto: #E6E8EB;
+  --codigo-suave: #9AA3AE;
+  --sombra-dialogo: 0 24px 64px -20px rgba(20, 22, 26, 0.4);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --fundo: #16181B;
+  --superficie: #1E2125;
+  --superficie-2: #262A2F;
+  --texto: #ECEEF0;
+  --texto-suave: #9AA3AE;
+  --borda: #2E3237;
+  --borda-forte: #41464E;
+  --acento: var(--laranja-500);
+  --acento-texto: #F2955A;
+  --acento-suave: rgba(228, 97, 15, 0.14);
+  --botao-fundo: var(--laranja-500);
+  --botao-fundo-hover: var(--laranja-400);
+  --botao-texto: #16181B;
+  --invertido-fundo: #ECEEF0;
+  --invertido-texto: #16181B;
+  --foco: var(--laranja-400);
+  --sucesso: #2E9E66;
+  --erro: #FF8A80;
+  --erro-suave: rgba(255, 138, 128, 0.1);
+  --aviso: #E0A84B;
+
+  --prancha-fundo: #191C1F;
+  --grade-fina: rgba(236, 238, 240, 0.045);
+  --grade-forte: rgba(236, 238, 240, 0.09);
+
+  --codigo-fundo: #111316;
+  --codigo-barra: #16191C;
+  --codigo-borda: #2E3237;
+  --codigo-texto: #E6E8EB;
+  --codigo-suave: #9AA3AE;
+  --sombra-dialogo: 0 24px 64px -20px rgba(0, 0, 0, 0.7);
+}

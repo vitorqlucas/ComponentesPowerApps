@@ -1,0 +1,237 @@
+{
+  "versao": 1,
+  "componentes": [
+    {
+      "id": "menu-lateral",
+      "categoria": "navegacao",
+      "tags": ["moderno", "galeria", "container"],
+      "nome": { "pt": "Menu lateral", "en": "Side menu" },
+      "resumo": {
+        "pt": "Barra lateral escura com o usuário logado, itens e contador.",
+        "en": "Dark sidebar with the signed-in user, items and a counter."
+      },
+      "descricao": {
+        "pt": "Container com as iniciais e o primeiro nome do usuário, seguido de uma galeria de itens. O item selecionado ganha fundo e um marcador na cor principal; itens com pendências mostram um contador.",
+        "en": "Container with the user's initials and first name, followed by a gallery of items. The selected item gets a background and a marker in the main color; items with pending work show a counter."
+      },
+      "observacoes": {
+        "pt": [
+          "Troque a tabela do Items da galeria pela sua lista de telas ou seções.",
+          "O item selecionado fica em ctxMenu. No OnSelect da galeria, acrescente Navigate(...) para abrir a tela correspondente.",
+          "O container ocupa a altura toda da tela. Se colar dentro de outro container, ajuste Height e Y."
+        ],
+        "en": [
+          "Replace the gallery Items table with your list of screens or sections.",
+          "The selected item is stored in ctxMenu. In the gallery OnSelect, add Navigate(...) to open the matching screen.",
+          "The container fills the whole screen height. If you paste it into another container, adjust Height and Y."
+        ]
+      },
+      "variaveis": ["ctxMenu"],
+      "controles": ["GroupContainer@1.3.0", "Gallery@2.15.0", "Text@0.0.51"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "cabecalho-tela",
+      "categoria": "navegacao",
+      "tags": ["moderno", "container", "botao"],
+      "nome": { "pt": "Cabeçalho de tela", "en": "Screen header" },
+      "resumo": {
+        "pt": "Barra superior com voltar, título e o usuário logado.",
+        "en": "Top bar with back button, title and the signed-in user."
+      },
+      "descricao": {
+        "pt": "Faixa de 64 px na cor principal, com botão de voltar, título da tela, nome completo e iniciais do usuário. O texto usa automaticamente branco ou grafite, o que tiver mais contraste com a cor escolhida.",
+        "en": "64 px band in the main color with a back button, the screen title, and the user's full name and initials. The text automatically uses white or graphite, whichever contrasts more with the chosen color."
+      },
+      "observacoes": {
+        "pt": [
+          "Troque o texto \"Solicitações\" pelo título da sua tela.",
+          "O botão Voltar usa Back(). Na primeira tela do app, oculte o botão ou troque por Navigate(...).",
+          "Cole na tela, não dentro de um container com layout automático."
+        ],
+        "en": [
+          "Replace the \"Solicitações\" text with your screen title.",
+          "The Back button uses Back(). On the app's first screen, hide the button or switch it to Navigate(...).",
+          "Paste it on the screen, not inside an auto-layout container."
+        ]
+      },
+      "variaveis": [],
+      "controles": ["GroupContainer@1.3.0", "Button@0.0.45", "Text@0.0.51"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "botao-primario",
+      "categoria": "entrada",
+      "tags": ["moderno", "botao"],
+      "nome": { "pt": "Botões de ação", "en": "Action buttons" },
+      "resumo": {
+        "pt": "Primário, contorno e desabilitado, lado a lado.",
+        "en": "Primary, outline and disabled, side by side."
+      },
+      "descricao": {
+        "pt": "Três botões modernos com a mesma cor e o mesmo raio: Salvar (primário com ícone), Cancelar (contorno) e Enviar (desabilitado). Os estados de passar o mouse e pressionar vêm do próprio controle moderno.",
+        "en": "Three modern buttons sharing the same color and radius: Save (primary with icon), Cancel (outline) and Send (disabled). Hover and pressed states come from the modern control itself."
+      },
+      "observacoes": {
+        "pt": [
+          "Os OnSelect usam Notify como exemplo. Troque pela sua ação, como SubmitForm ou Patch.",
+          "Para habilitar o Enviar por regra, troque o DisplayMode por If(condição, DisplayMode.Edit, DisplayMode.Disabled)."
+        ],
+        "en": [
+          "The OnSelect formulas use Notify as an example. Replace them with your action, such as SubmitForm or Patch.",
+          "To enable Send by rule, change DisplayMode to If(condition, DisplayMode.Edit, DisplayMode.Disabled)."
+        ]
+      },
+      "variaveis": [],
+      "controles": ["GroupContainer@1.3.0", "Button@0.0.45"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "campo-rotulado",
+      "categoria": "entrada",
+      "tags": ["moderno", "formulario", "validacao"],
+      "nome": { "pt": "Campo com rótulo e validação", "en": "Labeled field with validation" },
+      "resumo": {
+        "pt": "Rótulo, campo de texto, ajuda e mensagem de erro.",
+        "en": "Label, text input, helper text and error message."
+      },
+      "descricao": {
+        "pt": "Campo obrigatório com rótulo, texto de ajuda e validação. Ao clicar em Validar com o campo vazio, a ajuda vira uma mensagem de erro em vermelho; ao preencher, volta ao normal.",
+        "en": "Required field with label, helper text and validation. Clicking Validate with an empty field turns the helper into a red error message; once filled, it goes back to normal."
+      },
+      "observacoes": {
+        "pt": [
+          "O valor digitado fica em inp_Campo_Valor.Value.",
+          "A validação usa a variável de contexto ctxCampoErro. Em formulários com vários campos, use a mesma variável para todos e valide no botão de envio.",
+          "Troque o rótulo, a ajuda e a mensagem de erro pelos textos do seu formulário."
+        ],
+        "en": [
+          "The typed value is in inp_Campo_Valor.Value.",
+          "Validation uses the ctxCampoErro context variable. In forms with several fields, reuse it for all of them and validate on the submit button.",
+          "Replace the label, helper and error message with your form's texts."
+        ]
+      },
+      "variaveis": ["ctxCampoErro"],
+      "controles": ["GroupContainer@1.3.0", "Text@0.0.51", "TextInput@0.0.54", "Button@0.0.45"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "card-kpi",
+      "categoria": "exibicao",
+      "tags": ["moderno", "container", "indicador"],
+      "nome": { "pt": "Card de indicador", "en": "KPI card" },
+      "resumo": {
+        "pt": "Valor em destaque, rótulo e variação colorida.",
+        "en": "Highlighted value, label and colored change."
+      },
+      "descricao": {
+        "pt": "Card com faixa superior na cor principal, rótulo, valor grande e variação em relação ao período anterior. A variação fica verde com ▲ quando positiva e vermelha com ▼ quando negativa.",
+        "en": "Card with a top band in the main color, a label, a large value and the change from the previous period. The change is green with ▲ when positive and red with ▼ when negative."
+      },
+      "observacoes": {
+        "pt": [
+          "Troque o 128 do txt_KPI_Valor pela sua fórmula, por exemplo CountRows(Filter(Projetos, Status = \"Ativo\")).",
+          "Troque o 12.5 nas duas fórmulas With do txt_KPI_Variacao pelo cálculo da variação em porcentagem.",
+          "Para uma linha de cards, copie o container e ajuste o X de cada cópia."
+        ],
+        "en": [
+          "Replace the 128 in txt_KPI_Valor with your formula, for example CountRows(Filter(Projects, Status = \"Active\")).",
+          "Replace the 12.5 in both With formulas of txt_KPI_Variacao with your percentage change calculation.",
+          "For a row of cards, copy the container and adjust each copy's X."
+        ]
+      },
+      "variaveis": [],
+      "controles": ["GroupContainer@1.3.0", "Text@0.0.51"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "toast",
+      "categoria": "feedback",
+      "tags": ["moderno", "container", "aviso"],
+      "nome": { "pt": "Aviso flutuante (toast)", "en": "Toast notification" },
+      "resumo": {
+        "pt": "Aviso no canto da tela com tipo, título e mensagem.",
+        "en": "Corner notice with type, title and message."
+      },
+      "descricao": {
+        "pt": "Aviso flutuante no canto superior direito com faixa e ícone por tipo (sucesso, aviso ou erro), título, mensagem e botão de fechar. Vem com um botão Mostrar aviso para testar.",
+        "en": "Floating notice in the top-right corner with a band and icon per type (success, warning or error), title, message and a close button. It comes with a Show notice button for testing."
+      },
+      "observacoes": {
+        "pt": [
+          "Mostre o aviso com Set(varToastTipo, \"sucesso\"); Set(varToastMensagem, \"...\"); Set(varToastTitulo, \"...\"). Tipos aceitos: \"sucesso\", \"aviso\" e \"erro\".",
+          "O aviso some quando varToastTitulo fica vazio. Para fechar sozinho, use um controle Timer que faça Set(varToastTitulo, \"\") depois de alguns segundos.",
+          "Mantenha o ctn_Toast no topo da lista da tela no Tree view, para ele aparecer na frente dos outros controles.",
+          "Apague o botão btn_Toast_Demonstrar depois de testar."
+        ],
+        "en": [
+          "Show the notice with Set(varToastTipo, \"sucesso\"); Set(varToastMensagem, \"...\"); Set(varToastTitulo, \"...\"). Accepted types: \"sucesso\" (success), \"aviso\" (warning) and \"erro\" (error).",
+          "The notice disappears when varToastTitulo is empty. To close it automatically, use a Timer control that runs Set(varToastTitulo, \"\") after a few seconds.",
+          "Keep ctn_Toast at the top of the screen's list in the Tree view so it shows in front of the other controls.",
+          "Delete the btn_Toast_Demonstrar button after testing."
+        ]
+      },
+      "variaveis": ["varToastTitulo", "varToastMensagem", "varToastTipo"],
+      "controles": ["GroupContainer@1.3.0", "Button@0.0.45", "Text@0.0.51"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "estado-vazio",
+      "categoria": "feedback",
+      "tags": ["moderno", "svg", "container"],
+      "nome": { "pt": "Estado vazio", "en": "Empty state" },
+      "resumo": {
+        "pt": "Ilustração, mensagem e ação para listas sem itens.",
+        "en": "Illustration, message and action for lists with no items."
+      },
+      "descricao": {
+        "pt": "Bloco centralizado com ilustração em SVG na cor principal, título, texto de orientação e botão para criar o primeiro item. Use quando uma galeria ou tabela não tiver registros.",
+        "en": "Centered block with an SVG illustration in the main color, a title, guidance text and a button to create the first item. Use it when a gallery or table has no records."
+      },
+      "observacoes": {
+        "pt": [
+          "Defina o Visible do ctn_Vazio como IsEmpty(SuaFonte) e o da galeria como !IsEmpty(SuaFonte).",
+          "A ilustração é um SVG na propriedade Image. Para usar outro desenho, gere a fórmula na aba Conversor SVG.",
+          "Troque o Notify do botão pela navegação para o seu formulário."
+        ],
+        "en": [
+          "Set ctn_Vazio Visible to IsEmpty(YourSource) and the gallery Visible to !IsEmpty(YourSource).",
+          "The illustration is an SVG in the Image property. To use another drawing, generate the formula in the SVG converter tab.",
+          "Replace the button Notify with navigation to your form."
+        ]
+      },
+      "variaveis": [],
+      "controles": ["GroupContainer@1.3.0", "Image@2.2.3", "Text@0.0.51", "Button@0.0.45"],
+      "tokens": ["COR", "RAIO"]
+    },
+    {
+      "id": "carregando",
+      "categoria": "carregamento",
+      "tags": ["moderno", "container", "spinner"],
+      "nome": { "pt": "Sobreposição de carregamento", "en": "Loading overlay" },
+      "resumo": {
+        "pt": "Cobre a tela com spinner enquanto os dados carregam.",
+        "en": "Covers the screen with a spinner while data loads."
+      },
+      "descricao": {
+        "pt": "Camada branca semitransparente sobre a tela inteira, com uma caixa central contendo spinner e mensagem. Bloqueia cliques enquanto varCarregando for verdadeira.",
+        "en": "Semi-transparent white layer over the whole screen, with a central box holding a spinner and a message. It blocks clicks while varCarregando is true."
+      },
+      "observacoes": {
+        "pt": [
+          "Crie a variável no App.OnStart: Set(varCarregando, false).",
+          "Envolva a carga dos dados: Set(varCarregando, true); ClearCollect(...); Set(varCarregando, false).",
+          "O ctn_Carregando precisa ficar no topo da lista da tela no Tree view, para cobrir os outros controles. Se não estiver, use Reordenar › Trazer para a frente."
+        ],
+        "en": [
+          "Create the variable in App.OnStart: Set(varCarregando, false).",
+          "Wrap your data load: Set(varCarregando, true); ClearCollect(...); Set(varCarregando, false).",
+          "ctn_Carregando must be at the top of the screen's list in the Tree view to cover the other controls. If it is not, use Reorder › Bring to front."
+        ]
+      },
+      "variaveis": ["varCarregando"],
+      "controles": ["GroupContainer@1.3.0", "Spinner@1.4.6", "Text@0.0.51"],
+      "tokens": ["COR", "RAIO"]
+    }
+  ]
+}

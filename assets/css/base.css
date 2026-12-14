@@ -1,0 +1,260 @@
+/* Base: reset, tipografia, estrutura da página, topo e rodapé. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-texto);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+main {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+a {
+  color: var(--acento-texto);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--fonte-codigo);
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Textarea temporário do fallback de cópia (clipboard.js). */
+.copia-oculta {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+}
+
+/* Largura máxima comum */
+.topo__interno,
+.abertura,
+.catalogo,
+.conversor,
+.rodape__interno {
+  width: min(100% - 48px, var(--largura));
+  margin-inline: auto;
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo__interno {
+  min-height: var(--altura-topo);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto);
+  text-decoration: none;
+  flex: none;
+}
+
+.marca__logo {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.marca__divisor {
+  width: 1px;
+  height: 22px;
+  background: var(--borda-forte);
+}
+
+.marca__produto {
+  font-weight: 600;
+  font-stretch: 87.5%;
+  font-size: var(--t-md);
+  letter-spacing: -0.005em;
+}
+
+.abas {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+}
+
+.abas__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--t-base);
+}
+
+.abas__link:hover {
+  color: var(--texto);
+}
+
+.abas__link[aria-current='page'] {
+  color: var(--texto);
+}
+
+.abas__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--acento);
+}
+
+.abas__link:focus-visible {
+  outline-offset: -4px;
+}
+
+.topo__ferramentas {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  margin-top: 48px;
+}
+
+.rodape__interno {
+  padding-block: 20px;
+  font-size: var(--t-sm);
+  color: var(--texto-suave);
+}
+
+/* ---------- Responsivo do topo ---------- */
+
+@media (max-width: 760px) {
+  .topo__interno {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 12px;
+  }
+
+  .marca__divisor,
+  .marca__produto {
+    display: none;
+  }
+
+  .abas {
+    order: 3;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .abas__link:first-child {
+    padding-left: 0;
+  }
+
+  .abas__link:first-child[aria-current='page']::after {
+    left: 0;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

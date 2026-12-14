@@ -1,0 +1,72 @@
+- ctn_Cabecalho:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =__COR__
+      Height: =64
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =Parent.Width
+      X: =0
+      Y: =0
+    Children:
+      - btn_Cabecalho_Voltar:
+          Control: Button@0.0.45
+          Properties:
+            AccessibleLabel: ="Voltar"
+            Appearance: ='ButtonCanvas.Appearance'.Subtle
+            BasePaletteColor: =__COR__
+            BorderRadius: =__RAIO__
+            FontColor: =__COR_TEXTO__
+            Height: =40
+            Icon: ="ArrowLeft"
+            Layout: ='ButtonCanvas.Layout'.IconBefore
+            OnSelect: =Back()
+            Text: =""
+            Width: =40
+            X: =12
+            Y: =12
+      - txt_Cabecalho_Titulo:
+          Control: Text@0.0.51
+          Properties:
+            FontColor: =__COR_TEXTO__
+            Height: =40
+            Size: =20
+            Text: ="Solicitações"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =Parent.Width-Self.X-260
+            Wrap: =false
+            X: =64
+            Y: =12
+      - txt_Cabecalho_Usuario:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.End
+            FontColor: =__COR_TEXTO__
+            Height: =40
+            Size: =14
+            Text: =User().FullName
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =180
+            Wrap: =false
+            X: =Parent.Width-Self.Width-64
+            Y: =12
+      - txt_Cabecalho_Avatar:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            BorderRadius: =18
+            Fill: =__COR_TEXTO__
+            FontColor: =__COR__
+            Height: =36
+            Size: =13
+            Text: =Upper(Concat(FirstN(Split(User().FullName, " "), 2), Left(Value, 1)))
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =36
+            X: =Parent.Width-Self.Width-16
+            Y: =14

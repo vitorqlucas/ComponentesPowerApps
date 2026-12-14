@@ -1,0 +1,49 @@
+- ctn_Carregando:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(255,255,255,0.82)
+      Height: =Parent.Height
+      Visible: =varCarregando
+      Width: =Parent.Width
+      X: =0
+      Y: =0
+    Children:
+      - ctn_Carregando_Caixa:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(217,220,224,1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.Regular
+            Fill: =RGBA(255,255,255,1)
+            Height: =136
+            RadiusBottomLeft: =__RAIO__
+            RadiusBottomRight: =__RAIO__
+            RadiusTopLeft: =__RAIO__
+            RadiusTopRight: =__RAIO__
+            Width: =240
+            X: =(Parent.Width-Self.Width)/2
+            Y: =(Parent.Height-Self.Height)/2
+          Children:
+            - spn_Carregando:
+                Control: Spinner@1.4.6
+                Properties:
+                  AccessibleLabel: ="Carregando dados"
+                  BasePaletteColor: =__COR__
+                  Height: =48
+                  Width: =48
+                  X: =(Parent.Width-Self.Width)/2
+                  Y: =24
+            - txt_Carregando_Texto:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Center
+                  FontColor: =RGBA(34,37,42,1)
+                  Height: =24
+                  Size: =14
+                  Text: ="Carregando dados…"
+                  Width: =Parent.Width-32
+                  X: =16
+                  Y: =88

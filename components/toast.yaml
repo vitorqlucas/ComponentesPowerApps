@@ -1,0 +1,96 @@
+- btn_Toast_Demonstrar:
+    Control: Button@0.0.45
+    Properties:
+      Appearance: ='ButtonCanvas.Appearance'.Primary
+      BasePaletteColor: =__COR__
+      BorderRadius: =__RAIO__
+      FontColor: =__COR_TEXTO__
+      Height: =40
+      OnSelect: |-
+        =Set(varToastTipo, "sucesso");
+        Set(varToastMensagem, "As alterações foram enviadas para aprovação.");
+        Set(varToastTitulo, "Registro salvo")
+      Text: ="Mostrar aviso"
+      Width: =160
+      X: =24
+      Y: =24
+- ctn_Toast:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      BorderColor: =RGBA(217,220,224,1)
+      BorderThickness: =1
+      DropShadow: =DropShadow.Regular
+      Fill: =RGBA(255,255,255,1)
+      Height: =72
+      RadiusBottomLeft: =__RAIO__
+      RadiusBottomRight: =__RAIO__
+      RadiusTopLeft: =__RAIO__
+      RadiusTopRight: =__RAIO__
+      Visible: =!IsBlank(varToastTitulo)
+      Width: =380
+      X: =Parent.Width-Self.Width-24
+      Y: =24
+    Children:
+      - txt_Toast_Faixa:
+          Control: Text@0.0.51
+          Properties:
+            Fill: =Switch(varToastTipo, "erro", RGBA(179,38,30,1), "aviso", RGBA(154,98,18,1), __COR__)
+            Height: =Parent.Height
+            Text: =""
+            Width: =4
+            X: =0
+            Y: =0
+      - txt_Toast_Icone:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            BorderRadius: =14
+            Fill: =Switch(varToastTipo, "erro", RGBA(179,38,30,1), "aviso", RGBA(154,98,18,1), __COR__)
+            FontColor: =Switch(varToastTipo, "erro", Color.White, "aviso", Color.White, __COR_TEXTO__)
+            Height: =28
+            Size: =14
+            Text: =Switch(varToastTipo, "erro", "✕", "aviso", "!", "✓")
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =28
+            X: =20
+            Y: =22
+      - txt_Toast_Titulo:
+          Control: Text@0.0.51
+          Properties:
+            FontColor: =RGBA(34,37,42,1)
+            Height: =22
+            Size: =14
+            Text: =varToastTitulo
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =Parent.Width-Self.X-56
+            Wrap: =false
+            X: =60
+            Y: =14
+      - txt_Toast_Mensagem:
+          Control: Text@0.0.51
+          Properties:
+            FontColor: =RGBA(91,100,112,1)
+            Height: =22
+            Size: =12
+            Text: =varToastMensagem
+            Width: =Parent.Width-Self.X-56
+            Wrap: =false
+            X: =60
+            Y: =36
+      - btn_Toast_Fechar:
+          Control: Button@0.0.45
+          Properties:
+            AccessibleLabel: ="Fechar aviso"
+            Appearance: ='ButtonCanvas.Appearance'.Subtle
+            BasePaletteColor: =__COR__
+            BorderRadius: =__RAIO__
+            Height: =32
+            Icon: ="Dismiss"
+            Layout: ='ButtonCanvas.Layout'.IconBefore
+            OnSelect: =Set(varToastTitulo, "")
+            Text: =""
+            Width: =32
+            X: =Parent.Width-Self.Width-12
+            Y: =20
