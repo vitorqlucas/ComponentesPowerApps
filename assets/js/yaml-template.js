@@ -5,7 +5,7 @@
 //   __COR__          __COR_HEX__           cor principal escolhida
 //   __COR_ESCURA__   __COR_ESCURA_HEX__    cor principal 22% mais escura (hover, ênfase)
 //   __COR_SUAVE__    __COR_SUAVE_HEX__     cor principal clareada (fundos suaves)
-//   __COR_TEXTO__    __COR_TEXTO_HEX__     texto legível sobre a cor principal (branco ou grafite)
+//   __COR_TEXTO__    __COR_TEXTO_HEX__     texto legível sobre a cor principal (branco ou neutro-900)
 //   __RAIO__                               raio dos cantos, inteiro de 0 a 32
 //
 // Segurança: a cor só é aceita no formato #RRGGBB e o raio só como inteiro dentro
@@ -21,7 +21,7 @@ export const RAIO_MAX = 32;
 
 const HEX_RE = /^#[0-9A-F]{6}$/i;
 const BRANCO = '#FFFFFF';
-const GRAFITE = '#22252A';
+const GRAFITE = '#171717';
 
 export function corValida(valor) {
   return typeof valor === 'string' && HEX_RE.test(valor.trim());

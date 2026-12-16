@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizar, filtrar, LIMITE_BUSCA } from '../assets/js/search.js';
-import { lerRota, hashCatalogo } from '../assets/js/router.js';
+import { lerRota, hashCatalogo, hashIcones } from '../assets/js/router.js';
 
 const itens = [
   { id: 'menu-lateral', categoria: 'navegacao', tags: ['galeria'], nome: { pt: 'Menu lateral', en: 'Side menu' }, resumo: { pt: 'Barra com usuário', en: 'Bar' }, variaveis: ['ctxMenu'], controles: ['Gallery@2.15.0'] },
@@ -53,4 +53,16 @@ test('lerRota rejeita ids com caminho ou caracteres especiais', () => {
 test('hashCatalogo omite filtros vazios', () => {
   assert.equal(hashCatalogo({}), '#/');
   assert.equal(hashCatalogo({ q: 'menu', cat: '', tag: 'galeria' }), '#/?q=menu&tag=galeria');
+});
+
+test('lerRota e hashIcones reconhecem a vista de ícones e filtros', () => {
+  assert.deepEqual(lerRota('#/icones'), { vista: 'icones', q: '', sec: '', icone: '' });
+  assert.deepEqual(lerRota('#/icones?q=arrow&sec=Arrows&i=Arrows%2Farrow-left'), {
+    vista: 'icones',
+    q: 'arrow',
+    sec: 'Arrows',
+    icone: 'Arrows/arrow-left'
+  });
+  assert.equal(hashIcones({}), '#/icones');
+  assert.equal(hashIcones({ q: 'arrow', sec: 'Arrows', icone: 'Arrows/arrow-left' }), '#/icones?q=arrow&sec=Arrows&i=Arrows%2Farrow-left');
 });

@@ -3,6 +3,7 @@
 //   #/?q=menu&cat=navegacao  catálogo com busca e filtros
 //   #/c/<id>                 página (dialog) de um componente
 //   #/conversor              conversor de SVG
+//   #/icones                 catálogo de ícones Untitled UI
 import { ID_RE } from './catalog.js';
 import { limparTermo } from './search.js';
 
@@ -15,6 +16,14 @@ export function lerRota(hash = location.hash) {
   }
   if (caminho === '/conversor') return { vista: 'conversor' };
   const p = new URLSearchParams(consulta);
+  if (caminho === '/icones') {
+    return {
+      vista: 'icones',
+      q: limparTermo(p.get('q') ?? ''),
+      sec: p.get('sec') ?? '',
+      icone: p.get('i') ?? ''
+    };
+  }
   return {
     vista: 'catalogo',
     q: limparTermo(p.get('q') ?? ''),
@@ -30,6 +39,15 @@ export function hashCatalogo({ q = '', cat = '', tag = '' } = {}) {
   if (tag) p.set('tag', tag);
   const s = p.toString();
   return s ? `#/?${s}` : '#/';
+}
+
+export function hashIcones({ q = '', sec = '', icone = '' } = {}) {
+  const p = new URLSearchParams();
+  if (q) p.set('q', limparTermo(q));
+  if (sec) p.set('sec', sec);
+  if (icone) p.set('i', icone);
+  const s = p.toString();
+  return s ? `#/icones?${s}` : '#/icones';
 }
 
 export function hashComponente(id) {

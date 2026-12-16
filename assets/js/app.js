@@ -11,6 +11,7 @@ import { montarPrevia } from './previews.js';
 import { criarControlesAparencia } from './aparencia.js';
 import { iniciarDialogo, abrirDialogo, fecharDialogo, itemAberto, rerenderizarDialogo, sincronizarAparenciaDialogo } from './dialog.js';
 import { iniciarConversor } from './conversor-view.js';
+import { iniciarIcones, aplicarRotaIcones, focarBuscaIcones, esconderInspetorIcone } from './icons-view.js';
 import * as prefs from './prefs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -43,6 +44,7 @@ const ui = {
   aparencia: $('aparencia-global'),
   vistaCatalogo: $('vista-catalogo'),
   vistaConversor: $('vista-conversor'),
+  vistaIcones: $('vista-icones'),
   tema: $('alternar-tema')
 };
 
@@ -228,6 +230,8 @@ function renderizarCatalogo() {
 function mostrarVista(nome) {
   ui.vistaCatalogo.hidden = nome !== 'catalogo';
   ui.vistaConversor.hidden = nome !== 'conversor';
+  ui.vistaIcones.hidden = nome !== 'icones';
+  if (nome !== 'icones') esconderInspetorIcone();
   for (const link of document.querySelectorAll('[data-vista]')) {
     if (link.dataset.vista === nome) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -239,6 +243,12 @@ function aplicarRota() {
   if (rota.vista === 'conversor') {
     fecharDialogo();
     mostrarVista('conversor');
+    return;
+  }
+  if (rota.vista === 'icones') {
+    fecharDialogo();
+    mostrarVista('icones');
+    aplicarRotaIcones(rota);
     return;
   }
   mostrarVista('catalogo');
@@ -343,10 +353,15 @@ function iniciarBusca() {
     const alvo = e.target;
     const digitando = alvo instanceof HTMLElement && (alvo.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(alvo.tagName));
     const atalho = (e.key === '/' && !digitando) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k');
-    if (!atalho || itemAberto() || ui.vistaCatalogo.hidden) return;
-    e.preventDefault();
-    ui.busca.focus();
-    ui.busca.select();
+    if (!atalho || itemAberto()) return;
+    if (!ui.vistaCatalogo.hidden) {
+      e.preventDefault();
+      ui.busca.focus();
+      ui.busca.select();
+    } else if (!ui.vistaIcones.hidden) {
+      e.preventDefault();
+      focarBuscaIcones();
+    }
   });
 }
 
@@ -366,6 +381,7 @@ async function iniciar() {
     aoFechar: aoFecharDialogo
   });
   iniciarConversor();
+  iniciarIcones();
   window.addEventListener('hashchange', aplicarRota);
 
   try {

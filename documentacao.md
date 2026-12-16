@@ -2,7 +2,7 @@
 
 Catálogo **interno** de componentes Microsoft Power Apps, prontos para copiar em YAML e colar no **Tree view** do Power Apps Studio (Ctrl+V). O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências npm) e, por enquanto, roda **apenas localmente**.
 
-> Última atualização: 2026-12-10.
+> Última atualização: 2026-12-16.
 
 ---
 
@@ -39,13 +39,14 @@ Usa só o executor de testes nativo do Node (v18+). Não há nada para instalar.
 | Busca por texto, sem acento e sem diferença de caixa, em nome, resumo (PT e EN), tags, categoria, variáveis, controles e código. Atalhos `/` e `Ctrl+K` | `search.js`, `app.js` → `iniciarBusca` |
 | Filtro por categoria (chips com contagem) e por tag (clique na tag do card) | `app.js` → `renderizarChips` |
 | Busca e filtros refletidos na URL (`#/?q=…&cat=…&tag=…`) | `router.js` |
-| Personalização global de **cor principal** (paleta Arcadis + seletor livre + campo hexadecimal) e **raio dos cantos** (0–32 px), salva no navegador | `aparencia.js`, `yaml-template.js` |
+| Personalização global de **cor principal** (seletor livre com padrão `#E4610F` + campo hexadecimal) e **raio dos cantos** (0–32 px), salva no navegador | `aparencia.js`, `yaml-template.js` |
 | **Formato das fórmulas** do YAML copiado: EN (`,` `;`, padrão) ou PT (`;` `;;`, decimal com vírgula), salvo no navegador. Textos entre aspas não são alterados | `fx-separadores.js`, `aparencia.js` |
 | Prévias em HTML/CSS que mudam na hora com a cor e o raio | `previews.js`, `previews.css` |
 | Página do componente (dialog) com descrição, "Antes de colar", variáveis, controles e versões, código com realce e cópia | `dialog.js`, `yaml-highlight.js` |
 | Botão **Copiar YAML** (no card e no dialog) com feedback: ícone ✓, "Copiado", borda verde no card e aviso para leitor de tela. Se o navegador bloquear, o código é selecionado e o usuário é orientado a usar Ctrl+C | `clipboard.js`, `app.js` → `copiarComponente` |
 | Link direto para cada componente (`#/c/<id>`) e botão **Copiar link** | `router.js`, `dialog.js` |
 | Conversor de SVG para Power Fx: fórmula da Imagem, controle Imagem em YAML ou `<img>` para Texto HTML; troca opcional da cor principal por `varCorSVG`; colar, arrastar ou enviar arquivo de até 200 KB | `svg-converter.js`, `conversor-view.js` |
+| Catálogo de ícones Untitled UI (1.173 ícones em 19 seções do Figma): filtro por seção e busca, ajuste de `Stroke width`, `Size` e cor, inspetor inferior com prévia quadriculada e cópia em SVG ou fórmula Power Apps | `icons.json`, `icons-svg.js`, `icons-view.js` |
 | Tema claro/escuro do site (segue o sistema; a escolha fica salva) | `theme-init.js`, `app.js` → `iniciarTema` |
 | Interface em português (padrão) e inglês, com a escolha salva | `i18n.js` |
 | Guia "Como colar" em 4 passos e aviso sobre controles modernos | `index.html` |
@@ -72,6 +73,7 @@ index.html
        └─ aplicarRota() a cada hashchange
             ├─ #/            → catálogo (busca/filtros da URL)
             ├─ #/c/<id>      → catálogo + dialog do componente
+            ├─ #/icones      → catálogo de ícones Untitled UI
             └─ #/conversor   → conversor SVG
 ```
 
@@ -88,6 +90,7 @@ Components_PowerApps/
 ├─ index.html
 ├─ assets/
 │  ├─ css/ tokens.css · base.css · ui.css · previews.css
+│  ├─ data/ icons.json
 │  ├─ fonts/ archivo-*.woff2 · jetbrains-mono-*.woff2 · OFL-*.txt
 │  ├─ img/favicon.svg
 │  └─ js/ (módulos abaixo)
@@ -101,11 +104,11 @@ Components_PowerApps/
 | Arquivo | Responsabilidade |
 |---|---|
 | `index.html` | Estrutura da página: topo (logo inline, abas, idioma, tema), abertura com "Como colar", barra de busca/filtros/aparência, grade, estado vazio, tela do conversor, rodapé, `<dialog>` e região `aria-live`. Define a CSP via `<meta>`. |
-| `assets/css/tokens.css` | `@font-face` das fontes locais e design tokens: escala do laranja, neutros, estados, tipografia, raios por hierarquia e variáveis dos temas claro/escuro. |
-| `assets/css/base.css` | Reset, tipografia base, foco visível, `.sr-only`, largura máxima, topo, rodapé e `prefers-reduced-motion`. |
-| `assets/css/ui.css` | Botões, controle segmentado, abertura, barra, chips, aparência, cards, "prancha" (grade milimetrada), carimbo, dialog, bloco de código, realce de sintaxe, conversor e responsivo. |
-| `assets/css/previews.css` | Estilos das prévias ao vivo (tela de 480 px; `1em = 10px` via `cqw`). |
-| `assets/fonts/*` | Archivo (texto) e JetBrains Mono (código), auto-hospedadas, com as licenças OFL. |
+| `assets/css/tokens.css` | `@font-face` das fontes locais e design tokens (Untitled UI v8.0): escala da marca (`#E4610F`), escala `Neutral`, semânticas, tipografia (`Inter` e `JetBrains Mono`), raios, sombras e temas claro/escuro. |
+| `assets/css/base.css` | Reset, tipografia base, foco visível (`focus-ring`), `.sr-only`, largura máxima (`1280 px`), topo com abas underline, rodapé e `prefers-reduced-motion`. |
+| `assets/css/ui.css` | Componentes no padrão Untitled UI v8.0: botões (`shadow-xs-skeuomorphic`), controle segmentado, abertura, barra de busca/filtros, chips/badges, aparência, cards, bloco de código adaptativo, dialog/modal e conversor responsivo. |
+| `assets/css/previews.css` | Estilos das prévias ao vivo (tela de 480 px; `1em = 10px` via `cqw`) alinhados aos neutros e sombras do Untitled UI. |
+| `assets/fonts/*` | Inter (texto/display), Archivo (legado) e JetBrains Mono (código), auto-hospedadas, com as licenças OFL. |
 | `assets/img/favicon.svg` | Símbolo laranja da logo Arcadis. |
 | `assets/js/theme-init.js` | Aplica o tema salvo (ou o do sistema) antes da primeira pintura. |
 | `assets/js/app.js` | Inicialização, estado, renderização da grade e dos chips, filtros, cópia, rotas, tema, idioma e atalhos. |
@@ -124,6 +127,9 @@ Components_PowerApps/
 | `assets/js/dialog.js` | Monta e controla o `<dialog>` do componente. |
 | `assets/js/svg-converter.js` | Limpeza do SVG (remove scripts, eventos, SMIL perigoso e `javascript:`), cor principal e geração das três saídas. |
 | `assets/js/conversor-view.js` | Liga a tela do conversor: entrada, arquivo, arrastar e soltar, modos, prévia segura e cópia. |
+| `assets/data/icons.json` | 1.173 ícones extraídos da página `Icons` do Figma Untitled UI PRO LITE v8.0, agrupados nas 19 seções originais. |
+| `assets/js/icons-svg.js` | Validação, filtro e serialização pura de ícones para SVG padrão e fórmula Power Fx. |
+| `assets/js/icons-view.js` | Controla a aba Ícones (`#/icones`): carregamento sob demanda, filtros por seção, sliders de `Stroke width`/`Size` e inspetor inferior. |
 | `components/catalog.json` | Metadados dos componentes (esquema na seção 5). |
 | `components/<id>.yaml` | YAML de colagem de cada componente, com tokens de aparência. |
 | `tests/*.test.mjs` | Testes de tokens, formato das fórmulas, busca, rotas, conversor (inclusive tentativas de burlar a limpeza) e validação do catálogo real (incluindo a regra de `:`/`#` em fórmulas de uma linha). |
@@ -210,7 +216,7 @@ Convenções:
 | `__COR__` | `RGBA(r,g,b,1)` | Cor principal |
 | `__COR_ESCURA__` | `RGBA(…)` | Principal 22% mais escura |
 | `__COR_SUAVE__` | `RGBA(…)` | Principal clareada (fundos) |
-| `__COR_TEXTO__` | `RGBA(…)` | Branco ou grafite (`#22252A`), o que tiver mais contraste com a principal |
+| `__COR_TEXTO__` | `RGBA(…)` | Branco ou neutro-900 (`#171717`), o que tiver mais contraste com a principal |
 | `__COR_HEX__`, `__COR_ESCURA_HEX__`, `__COR_SUAVE_HEX__`, `__COR_TEXTO_HEX__` | `#RRGGBB` | Dentro de SVG |
 | `__RAIO__` | inteiro 0–32 | Raio dos cantos |
 
@@ -237,7 +243,7 @@ A conversão (`fx-separadores.js`) acontece só na cópia e no código exibido; 
    - confira se não sobrou dado real (nomes, e-mails, URLs internas).
 4. **Adicione a entrada no fim de `components/catalog.json`**, com textos PT/EN, variáveis, controles e tokens.
    - fórmula de uma linha com `:` ou `#` (mesmo dentro de texto) vai em bloco `|-`;
-5. **Crie a prévia** em `assets/js/previews.js` (uma função com a chave igual ao `id`) e os estilos em `assets/css/previews.css`, usando `--pv-acento`, `--pv-sobre-acento`, `--pv-raio` etc. Sem prévia própria, aparece uma genérica.
+5. **Crie a prévia** em `assets/js/previews.js` (uma função com a chave igual ao `id`) e os estilos em `assets/css/previews.css`, seguindo o padrão visual do **Untitled UI v8.0** e usando `--pv-acento`, `--pv-sobre-acento`, `--pv-raio` etc. Sem prévia própria, aparece uma genérica.
 6. **Rode os testes:** `node --test "tests/*.test.mjs"`. O teste de catálogo confere esquema, arquivo, tokens, controles, nomes repetidos, recuo e `:`/`#` em fórmulas de uma linha.
 7. **Valide a colagem:** abra o site, copie com outra cor e outro raio e cole numa tela em branco no Studio. Teste no formato EN e, se possível, num Studio em português com o formato PT.
 
@@ -245,12 +251,14 @@ A conversão (`fx-separadores.js`) acontece só na cópia e no código exibido; 
 
 ## 7. Design system
 
-- **Conceito:** catálogo de peças técnicas. Cada prévia fica numa "prancha" (grade milimetrada com marcas de registro laranja) e cada card termina num **carimbo** de prancha técnica (código, categoria, nº de controles e ação de copiar).
-- **Cores:** papel `#F6F7F8`, grafite `#22252A`, aço `#5B6470`, linha `#D9DCE0` e laranja Arcadis `#E4610F` (escala 50–900 em `tokens.css`). O tema escuro tem equivalentes.
-- **Contraste:** `#E4610F` sobre branco dá cerca de 3,5:1, então serve só para elementos gráficos, foco e marcas. Texto e botões primários com texto branco usam `--laranja-700` (`#B04708`, cerca de 5,6:1). No tema escuro, o botão é laranja-500 com texto escuro (cerca de 5,1:1).
-- **Tipografia:** Archivo (variável, com eixo de largura: títulos levemente condensados, códigos do carimbo expandidos). JetBrains Mono só para código.
-- **Raios por hierarquia:** prancha 2 px, chip 4 px, controle e card 6 px, dialog 8 px.
-- **Movimento:** só a abertura do dialog e a confirmação de cópia. `prefers-reduced-motion` é respeitado.
+> **Regra obrigatória para qualquer criação ou alteração:** toda nova funcionalidade, tela, componente, prévia ou ajuste visual neste projeto **deve seguir o Design System do Figma [Untitled UI – PRO LITE (v8.0)](https://www.figma.com/design/CF5YKXvSDI3hE5JUWNvFoS/%E2%9D%96-Untitled-UI-Figma-%E2%80%93-PRO-LITE--v8.0-?node-id=665-1107&p=f&t=MMO47l2gLKX2FjlL-0)** (`fileKey: CF5YKXvSDI3hE5JUWNvFoS`), mantendo exclusivamente **`#E4610F`** (`--brand-500`) como cor primária. Antes de criar ou alterar elementos de interface, consulte os tokens e componentes correspondentes no Figma (via Figma MCP quando disponível) e reutilize as variáveis de `assets/css/tokens.css` (sem valores de cor, fonte, raio ou sombra hardcoded fora do sistema).
+
+- **Base visual:** **Untitled UI (v8.0)** adaptado ao tema corporativo com a cor primária laranja **`#E4610F`** preservada (`--brand-500`).
+- **Cores:** escala `Neutral` do Untitled UI (`#FFFFFF`, `#FAFAFA`, `#F5F5F5`, `#E5E5E5`, `#D4D4D4`, `#737373`, `#525252`, `#404040`, `#171717`, `#0A0A0A`), semânticas (`Green`, `Red`, `Amber`) e escala `Brand` centrada em `#E4610F` (`50–950`). O tema escuro mapeia superfícies para `#0A0A0A`/`#171717` e bordas `#262626`/`#404040`.
+- **Contraste:** `#E4610F` sobre branco dá cerca de 3,5:1, então serve para elementos gráficos, indicador de aba ativa, focus ring duplo e marca. Botões primários com texto branco no tema claro usam `--brand-700` (`#B04708`, cerca de 5,6:1). No tema escuro, o botão primário usa `#E4610F` com texto `#0A0A0A` (cerca de 5,0:1).
+- **Tipografia:** `Inter` variável auto-hospedada (pesos `400`, `500`, `600`, `700`; títulos display com `letter-spacing: -0.02em`) e `JetBrains Mono` para código.
+- **Raios e elevação:** escala Untitled UI (`sm` 6 px para badges/tags, `md` 8 px para botões/inputs, `xl` 12 px para cards/blocos de código/modais, `full` 9999 px para chips e selos) com sombras `shadow-xs` a `shadow-2xl` e `shadow-xs-skeuomorphic` nos botões.
+- **Movimento:** abertura do modal e confirmação de cópia. `prefers-reduced-motion` é respeitado.
 - **Logo:** inline no topo, com o wordmark em `currentColor` (funciona nos dois temas) e o símbolo no laranja original `#E76A25`.
 
 ---

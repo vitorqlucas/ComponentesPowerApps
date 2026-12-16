@@ -1,4 +1,4 @@
-/* Prévias ao vivo (previews.js).
+/* Prévias ao vivo (previews.js) — Estética Untitled UI v8.0.
    Cada prévia é uma "tela" de Power Apps desenhada a 480px de largura.
    1em = 10px no tamanho de projeto: font-size: calc(100cqw / 48).
    Cor e raio vêm de --pv-acento, --pv-acento-forte, --pv-acento-suave,
@@ -7,9 +7,9 @@
 
 :root {
   --pv-acento: #E4610F;
-  --pv-acento-forte: #B24C0C;
-  --pv-acento-suave: #FCEFE7;
-  --pv-sobre-acento: #22252A;
+  --pv-acento-forte: #B04708;
+  --pv-acento-suave: #FDF2E9;
+  --pv-sobre-acento: #FFFFFF;
   --pv-raio: calc(8 * 100cqw / 480);
 }
 
@@ -23,17 +23,17 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   font-size: calc(100cqw / 48);
-  font-family: 'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif;
-  line-height: 1.3;
-  color: #22252A;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.35;
+  color: #171717;
   background: #FFFFFF;
-  border: 1px solid rgba(34, 37, 42, 0.18);
-  border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.08);
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   user-select: none;
 }
 
-/* Esboço de conteúdo (linhas cinza) */
+/* Esboço de conteúdo (linhas neutras Untitled UI) */
 .pv-esboco {
   position: absolute;
   inset: 2.4em;
@@ -46,13 +46,13 @@
   display: block;
   height: 1em;
   border-radius: 0.3em;
-  background: #ECEEF1;
+  background: #F5F5F5;
 }
 
 .pv-linha--titulo {
   height: 1.8em;
   width: 45%;
-  background: #DFE2E6;
+  background: #E5E5E5;
 }
 
 .pv-linha--curta {
@@ -62,38 +62,45 @@
 .pv-linha--bloco {
   flex: 1;
   min-height: 3em;
-  background: #F3F4F6;
+  background: #FAFAFA;
+  border: 1px solid #F5F5F5;
 }
 
-/* Botões */
+/* Botões (Untitled UI Button Primary / Secondary) */
 .pv-botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 2.86em;
-  padding: 0 1.4em;
-  font-size: 1.4em;
+  padding: 0 1.3em;
+  font-size: 1.35em;
   font-weight: 600;
   white-space: nowrap;
   border-radius: var(--pv-raio);
   border: 0.08em solid transparent;
+  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.05);
 }
 
 .pv-botao--primario {
   background: var(--pv-acento);
+  border-color: rgba(0, 0, 0, 0.14);
   color: var(--pv-sobre-acento);
+  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.06), inset 0 -0.15em 0 rgba(0, 0, 0, 0.08);
 }
 
 .pv-botao--contorno {
   background: #FFFFFF;
-  border-color: var(--pv-acento);
-  color: var(--pv-acento-forte);
+  border-color: #D4D4D4;
+  color: #404040;
+  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.05), inset 0 -0.15em 0 rgba(0, 0, 0, 0.05);
 }
 
 .pv-botao--desabilitado {
-  background: #F0F1F3;
-  color: #9AA0A8;
+  background: #F5F5F5;
+  border-color: #E5E5E5;
+  color: #A3A3A3;
   font-weight: 500;
+  box-shadow: none;
 }
 
 .pv-tela--centro {
@@ -103,7 +110,7 @@
 
 .pv-botoes {
   display: flex;
-  gap: 1.2em;
+  gap: 1.1em;
 }
 
 /* Avatar */
@@ -128,7 +135,7 @@
 /* Menu lateral */
 .pv-tela--menu {
   display: grid;
-  grid-template-columns: 13em 1fr;
+  grid-template-columns: 13.4em 1fr;
 }
 
 .pv-tela--menu .pv-esboco {
@@ -141,8 +148,8 @@
   flex-direction: column;
   gap: 1.8em;
   padding: 1.8em 0 1em;
-  background: #22252A;
-  color: #ECEEF0;
+  background: #171717;
+  color: #FAFAFA;
   border-radius: 0 var(--pv-raio) var(--pv-raio) 0;
 }
 
@@ -156,12 +163,12 @@
 .pv-menu__saudacao {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .pv-menu__ola {
   font-size: 1.05em;
-  color: #9AA3AE;
+  color: #A3A3A3;
 }
 
 .pv-menu__nome {
@@ -184,12 +191,12 @@
   height: 2.6em;
   padding: 0 0.7em 0 1.1em;
   font-size: 1.15em;
-  color: #C8CCD2;
+  color: #D4D4D4;
   border-radius: var(--pv-raio);
 }
 
 .pv-menu__item.is-ativo {
-  background: rgba(255, 255, 255, 0.09);
+  background: #262626;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -198,8 +205,8 @@
   content: '';
   position: absolute;
   left: 0.35em;
-  top: 0.75em;
-  bottom: 0.75em;
+  top: 0.7em;
+  bottom: 0.7em;
   width: 0.22em;
   border-radius: 0.2em;
   background: var(--pv-acento);
@@ -209,9 +216,9 @@
   display: grid;
   place-items: center;
   min-width: 2em;
-  height: 1.5em;
-  padding: 0 0.45em;
-  border-radius: 0.75em;
+  height: 1.55em;
+  padding: 0 0.5em;
+  border-radius: 999px;
   font-size: 0.85em;
   font-weight: 600;
   background: var(--pv-acento);
@@ -222,7 +229,7 @@
 .pv-cabecalho {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 6.4em;
+  height: 6.2em;
   display: flex;
   align-items: center;
   gap: 1.2em;
@@ -234,32 +241,32 @@
 .pv-cabecalho__voltar {
   display: grid;
   place-items: center;
-  width: 4em;
-  height: 4em;
+  width: 3.8em;
+  height: 3.8em;
   border-radius: var(--pv-raio);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .pv-cabecalho__voltar svg {
-  width: 2.2em;
-  height: 2.2em;
+  width: 2.1em;
+  height: 2.1em;
 }
 
 .pv-cabecalho__titulo {
   flex: 1;
-  font-size: 2em;
+  font-size: 1.9em;
   font-weight: 600;
 }
 
 .pv-cabecalho__usuario {
-  font-size: 1.3em;
+  font-size: 1.25em;
 }
 
 .pv-tela--cabecalho .pv-esboco {
-  inset: 8.6em 2.4em 2.4em;
+  inset: 8.4em 2.4em 2.4em;
 }
 
-/* Campo com rótulo */
+/* Campo com rótulo (Untitled UI Input field) */
 .pv-tela--form {
   display: grid;
   place-items: center;
@@ -274,100 +281,101 @@
 }
 
 .pv-rotulo {
-  font-size: 1.4em;
-  font-weight: 600;
+  font-size: 1.3em;
+  font-weight: 500;
+  color: #404040;
 }
 
 .pv-campo {
   position: relative;
   width: 100%;
-  height: 4em;
+  height: 3.9em;
   display: flex;
   align-items: center;
   padding: 0 1.2em;
   overflow: hidden;
   background: #FFFFFF;
-  border: 1px solid #8A9099;
+  border: 1px solid #D4D4D4;
   border-radius: var(--pv-raio);
+  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.05);
 }
 
-.pv-campo.is-foco::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0.2em;
-  background: var(--pv-acento);
+.pv-campo.is-foco {
+  border-color: var(--pv-acento);
+  box-shadow: 0 0 0 0.25em var(--pv-acento-suave);
 }
 
 .pv-campo__placeholder {
   font-size: 1.3em;
-  color: #6B727C;
+  color: #737373;
 }
 
 .pv-ajuda {
   font-size: 1.2em;
-  color: #5B6470;
+  color: #525252;
 }
 
 .pv-ajuda.is-erro {
-  color: #B3261E;
+  color: #DC2626;
 }
 
 .pv-form .pv-botao {
   margin-top: 0.6em;
 }
 
-/* Card de KPI */
+/* Card de KPI (Untitled UI Metric item) */
 .pv-tela--kpi {
   display: grid;
   place-items: center;
-  background: #F3F4F6;
+  background: #FAFAFA;
 }
 
 .pv-kpi {
   position: relative;
-  width: 27em;
+  width: 28em;
   display: flex;
   flex-direction: column;
-  gap: 0.4em;
-  padding: 2.2em 2em 2em;
+  gap: 0.5em;
+  padding: 2em;
   overflow: hidden;
   background: #FFFFFF;
-  border: 1px solid #D9DCE0;
+  border: 1px solid #E5E5E5;
   border-radius: var(--pv-raio);
+  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.05);
 }
 
 .pv-kpi::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 0.4em;
+  height: 0.35em;
   background: var(--pv-acento);
 }
 
 .pv-kpi__rotulo {
   font-size: 1.3em;
-  color: #5B6470;
+  font-weight: 500;
+  color: #525252;
 }
 
 .pv-kpi__valor {
-  font-size: 3.6em;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: 3.2em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #171717;
 }
 
 .pv-kpi__variacao {
   font-size: 1.2em;
+  font-weight: 500;
 }
 
 .pv-kpi__variacao.is-positiva {
-  color: #1F7A4D;
+  color: #15803D;
 }
 
-/* Toast */
+/* Toast (Untitled UI Notification) */
 .pv-tela--toast > .pv-botao {
   position: absolute;
   top: 1.7em;
@@ -380,18 +388,18 @@
 
 .pv-toast {
   position: absolute;
-  top: 2.4em;
-  right: 2.4em;
-  width: 27em;
+  top: 2.2em;
+  right: 2.2em;
+  width: 28em;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.1em;
-  padding: 1.2em 1.2em 1.2em 1.7em;
+  padding: 1.4em;
   overflow: hidden;
   background: #FFFFFF;
-  border: 1px solid #D9DCE0;
+  border: 1px solid #E5E5E5;
   border-radius: var(--pv-raio);
-  box-shadow: 0 0.8em 2.4em -0.8em rgba(20, 22, 26, 0.35);
+  box-shadow: 0 1.2em 1.6em -0.4em rgba(0, 0, 0, 0.08), 0 0.4em 0.6em -0.2em rgba(0, 0, 0, 0.04);
 }
 
 .pv-toast::before {
@@ -400,7 +408,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 0.4em;
+  width: 0.35em;
   background: var(--pv-acento);
 }
 
@@ -411,35 +419,37 @@
   width: 2.2em;
   height: 2.2em;
   border-radius: 50%;
-  font-size: 1.3em;
+  font-size: 1.25em;
   font-weight: 700;
-  background: var(--pv-acento);
-  color: var(--pv-sobre-acento);
+  background: var(--pv-acento-suave);
+  border: 1px solid var(--pv-acento);
+  color: var(--pv-acento-forte);
 }
 
 .pv-toast__texto {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  gap: 0.2em;
 }
 
 .pv-toast__titulo {
-  font-size: 1.35em;
+  font-size: 1.3em;
   font-weight: 600;
+  color: #171717;
 }
 
 .pv-toast__msg {
-  font-size: 1.12em;
-  color: #5B6470;
+  font-size: 1.15em;
+  color: #525252;
 }
 
 .pv-toast__fechar {
   font-size: 1.2em;
-  color: #5B6470;
+  color: #A3A3A3;
 }
 
-/* Estado vazio */
+/* Estado vazio (Untitled UI Empty state) */
 .pv-vazio {
   width: 32em;
   display: flex;
@@ -450,8 +460,8 @@
 }
 
 .pv-vazio__ilustracao {
-  width: 7em;
-  height: 7em;
+  width: 6.8em;
+  height: 6.8em;
   margin-bottom: 0.4em;
 }
 
@@ -462,25 +472,26 @@
 .pv-ilu-pasta {
   fill: #FFFFFF;
   stroke: var(--pv-acento);
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
 .pv-ilu-traco {
   fill: none;
   stroke: var(--pv-acento);
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
 .pv-vazio__titulo {
-  font-size: 1.7em;
+  font-size: 1.6em;
   font-weight: 600;
+  color: #171717;
 }
 
 .pv-vazio__texto {
   font-size: 1.25em;
-  color: #5B6470;
+  color: #525252;
 }
 
 .pv-vazio .pv-botao {
@@ -493,7 +504,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(250, 250, 250, 0.85);
 }
 
 .pv-caixa {
@@ -504,16 +515,16 @@
   gap: 1.4em;
   padding: 2.2em 1.6em;
   background: #FFFFFF;
-  border: 1px solid #D9DCE0;
+  border: 1px solid #E5E5E5;
   border-radius: var(--pv-raio);
-  box-shadow: 0 0.8em 2.4em -0.8em rgba(20, 22, 26, 0.3);
+  box-shadow: 0 1.2em 1.6em -0.4em rgba(0, 0, 0, 0.08);
 }
 
 .pv-spinner {
   width: 4em;
   height: 4em;
   border-radius: 50%;
-  border: 0.4em solid var(--pv-acento-suave);
+  border: 0.38em solid var(--pv-acento-suave);
   border-top-color: var(--pv-acento);
   animation: pv-girar 0.9s linear infinite;
 }
@@ -525,5 +536,7 @@
 }
 
 .pv-caixa__texto {
-  font-size: 1.35em;
+  font-size: 1.3em;
+  font-weight: 500;
+  color: #404040;
 }

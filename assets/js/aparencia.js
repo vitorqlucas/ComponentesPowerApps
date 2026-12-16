@@ -6,14 +6,6 @@ import { t } from './i18n.js';
 import { COR_PADRAO, RAIO_PADRAO, RAIO_MIN, RAIO_MAX, corValida, normalizarCor, normalizarRaio } from './yaml-template.js';
 import { SEPARADORES, SEPARADORES_PADRAO, normalizarSeparadores } from './fx-separadores.js';
 
-export const PALETA = [
-  ['#E4610F', 'cor.laranja'],
-  ['#3A3F47', 'cor.grafite'],
-  ['#1F5FAD', 'cor.azul'],
-  ['#1F7A4D', 'cor.verde'],
-  ['#8E2A4B', 'cor.vinho']
-];
-
 export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = true }) {
   let atual = { ...aparencia };
 
@@ -41,19 +33,6 @@ export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = 
       el('span', { class: 'segmentado__idioma' }, sep.toUpperCase()),
       el('code', { class: 'segmentado__simbolos' }, sep === 'en' ? ', ;' : '; ;;')
     )
-  );
-
-  const amostras = PALETA.map(([hex, chave]) =>
-    el('button', {
-      type: 'button',
-      class: 'amostra',
-      style: { '--amostra': hex },
-      title: t(chave),
-      'aria-label': t(chave),
-      'aria-pressed': 'false',
-      dataset: { cor: hex },
-      onclick: () => mudar({ cor: hex })
-    })
   );
 
   const seletor = el('input', {
@@ -104,7 +83,7 @@ export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = 
     oninput: (e) => mudar({ raio: e.target.value })
   });
   const saida = el('output', { for: `${prefixo}-raio`, class: 'faixa__valor' });
-  const restaurar = el('button', { type: 'button', class: 'botao-texto', onclick: () => mudar({ cor: COR_PADRAO, raio: RAIO_PADRAO, separadores: SEPARADORES_PADRAO }) }, t('aparencia.restaurar'));
+  const restaurar = el('button', { type: 'button', class: 'botao-texto aparencia__restaurar', onclick: () => mudar({ cor: COR_PADRAO, raio: RAIO_PADRAO, separadores: SEPARADORES_PADRAO }) }, t('aparencia.restaurar'));
 
   const no = el(
     'div',
@@ -113,7 +92,7 @@ export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = 
       'fieldset',
       { class: 'aparencia__grupo' },
       el('legend', { class: 'aparencia__rotulo' }, t('aparencia.cor')),
-      el('div', { class: 'amostras' }, amostras, seletor),
+      el('div', { class: 'amostras' }, seletor),
       comHex && el('label', { class: 'sr-only', for: `${prefixo}-hex` }, t('aparencia.hex')),
       campoHex,
       erroHex
@@ -136,14 +115,16 @@ export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = 
 
   function sincronizar(nova) {
     atual = { ...nova };
-    for (const a of amostras) a.setAttribute('aria-pressed', String(a.dataset.cor === atual.cor));
     seletor.value = atual.cor.toLowerCase();
-    seletor.toggleAttribute('data-ativo', !PALETA.some(([hex]) => hex === atual.cor));
     if (campoHex && document.activeElement !== campoHex) campoHex.value = atual.cor;
     faixa.value = String(atual.raio);
     saida.textContent = t('aparencia.px', { n: atual.raio });
     for (const b of opcoesSeparadores) b.setAttribute('aria-pressed', String(b.dataset.sep === atual.separadores));
-    restaurar.hidden = atual.cor === COR_PADRAO && atual.raio === RAIO_PADRAO && atual.separadores === SEPARADORES_PADRAO;
+    const ehPadrao = atual.cor === COR_PADRAO && atual.raio === RAIO_PADRAO && atual.separadores === SEPARADORES_PADRAO;
+    restaurar.classList.toggle('is-oculta', ehPadrao);
+    restaurar.disabled = ehPadrao;
+    restaurar.tabIndex = ehPadrao ? -1 : 0;
+    restaurar.setAttribute('aria-hidden', String(ehPadrao));
   }
 
   sincronizar(atual);

@@ -40,7 +40,7 @@ test('aplicarTokens não deixa texto livre chegar ao código copiado', () => {
 test('a cor de texto sobre a cor principal tem o maior contraste possível', () => {
   for (const cor of ['#E4610F', '#3A3F47', '#1F5FAD', '#1F7A4D', '#8E2A4B', '#FFE14D']) {
     const { base, texto } = derivarCores(cor);
-    const alternativa = texto === '#FFFFFF' ? '#22252A' : '#FFFFFF';
+    const alternativa = texto === '#FFFFFF' ? '#171717' : '#FFFFFF';
     assert.ok(contraste(base, texto) >= contraste(base, alternativa), cor);
   }
 });
