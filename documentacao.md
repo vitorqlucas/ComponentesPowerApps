@@ -274,7 +274,7 @@ Controles aplicados (ver `auditoria-seguranca.md`):
 - **Dados:** `localStorage` guarda só preferências (idioma, tema, cor, raio e formato das fórmulas). Nenhum dado pessoal é coletado.
 - **Servidor local:** sempre com `--bind 127.0.0.1`.
 
-**Dependem de infraestrutura (para quando houver publicação):** `frame-ancestors`/`X-Frame-Options` (não funcionam via `<meta>`), `X-Content-Type-Options: nosniff`, HSTS e servir `.yaml` com `Content-Type: text/plain`. Também será preciso controlar o acesso, por ser uma ferramenta interna (ex.: Azure Static Web Apps com Entra ID, ou SharePoint). E **não publicar** `CLAUDE.md`, `auditoria-seguranca.md`, `licoes-aprendidas.md`, `tests/` e `.claude/`.
+**Publicação (GitHub Pages):** o workflow `.github/workflows/pages.yml` executa os testes (`node --test "tests/*.test.mjs"`) a cada push na `main` e publica apenas `index.html`, `assets/`, `components/` e `.nojekyll` (mantendo `tests/`, `documentacao.md` e guias internos fora do artefato). Caso seja necessário controle de acesso corporativo ou cabeçalhos HTTP extras (`frame-ancestors`, `X-Content-Type-Options: nosniff`, `Content-Type: text/plain` para `.yaml`), recomenda-se migrar futuramente para Azure Static Web Apps com Entra ID ou equivalente.
 
 **Processo:** os YAMLs viram fórmulas que rodam no app de quem cola. Toda contribuição em `components/` deve passar por revisão, procurando `Launch`, `Patch`/`Remove` em fontes reais, conectores e URLs externas.
 
