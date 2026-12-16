@@ -115,6 +115,7 @@ pre {
 .catalogo,
 .conversor,
 .icones,
+.formbuilder,
 .rodape__interno {
   width: min(100% - 64px, var(--largura));
   margin-inline: auto;
@@ -236,6 +237,7 @@ pre {
   .catalogo,
   .conversor,
   .icones,
+  .formbuilder,
   .rodape__interno {
     width: min(100% - 32px, var(--largura));
   }

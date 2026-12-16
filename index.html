@@ -32,6 +32,7 @@
 
     <nav class="abas" data-i18n-attr="aria-label:nav.rotulo" aria-label="Seções">
       <a class="abas__link" href="#/" data-vista="catalogo" data-i18n="nav.componentes">Componentes</a>
+      <a class="abas__link" href="#/formulario" data-vista="formulario" data-i18n="nav.formulario">Formulário</a>
       <a class="abas__link" href="#/icones" data-vista="icones" data-i18n="nav.icones">Ícones</a>
       <a class="abas__link" href="#/conversor" data-vista="conversor" data-i18n="nav.conversor">Conversor SVG</a>
     </nav>
@@ -246,6 +247,21 @@
           </div>
         </div>
       </div>
+    </section>
+  </div>
+
+  <!-- ============ Construtor de Formulário ============ -->
+  <div id="vista-formulario" hidden>
+    <section class="formbuilder" aria-labelledby="fb-titulo">
+      <header class="formbuilder__cabecalho">
+        <div class="formbuilder__cabecalho-texto">
+          <h1 id="fb-titulo" class="formbuilder__titulo" data-i18n="fb.titulo"></h1>
+          <p class="formbuilder__lead" data-i18n="fb.texto"></p>
+        </div>
+        <div id="fb-aparencia" class="formbuilder__aparencia"></div>
+      </header>
+      <div id="fb-global-bar" class="fb-global-bar"></div>
+      <div id="fb-raiz" class="formbuilder__grade"></div>
     </section>
   </div>
 </main>

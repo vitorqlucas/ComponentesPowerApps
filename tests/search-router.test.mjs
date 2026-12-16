@@ -36,11 +36,12 @@ test('termo de busca é limitado em tamanho', () => {
   assert.ok(LIMITE_BUSCA <= 100);
 });
 
-test('lerRota reconhece catálogo, componente e conversor', () => {
+test('lerRota reconhece catálogo, componente, conversor e formulário', () => {
   assert.deepEqual(lerRota('#/'), { vista: 'catalogo', q: '', cat: '', tag: '' });
   assert.deepEqual(lerRota('#/?q=menu&cat=navegacao&tag=galeria'), { vista: 'catalogo', q: 'menu', cat: 'navegacao', tag: 'galeria' });
   assert.deepEqual(lerRota('#/c/menu-lateral'), { vista: 'componente', id: 'menu-lateral' });
   assert.deepEqual(lerRota('#/conversor'), { vista: 'conversor' });
+  assert.deepEqual(lerRota('#/formulario'), { vista: 'formulario' });
   assert.deepEqual(lerRota(''), { vista: 'catalogo', q: '', cat: '', tag: '' });
 });
 

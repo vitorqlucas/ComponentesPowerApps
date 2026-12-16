@@ -3,6 +3,7 @@
 //   #/?q=menu&cat=navegacao  catálogo com busca e filtros
 //   #/c/<id>                 página (dialog) de um componente
 //   #/conversor              conversor de SVG
+//   #/formulario             construtor de formulário responsivo
 //   #/icones                 catálogo de ícones Untitled UI
 import { ID_RE } from './catalog.js';
 import { limparTermo } from './search.js';
@@ -15,6 +16,7 @@ export function lerRota(hash = location.hash) {
     return { vista: 'componente', id: ID_RE.test(id) ? id : null };
   }
   if (caminho === '/conversor') return { vista: 'conversor' };
+  if (caminho === '/formulario') return { vista: 'formulario' };
   const p = new URLSearchParams(consulta);
   if (caminho === '/icones') {
     return {
@@ -52,6 +54,10 @@ export function hashIcones({ q = '', sec = '', icone = '' } = {}) {
 
 export function hashComponente(id) {
   return `#/c/${id}`;
+}
+
+export function hashFormulario() {
+  return '#/formulario';
 }
 
 // substituir: true troca a entrada do histórico sem disparar hashchange.

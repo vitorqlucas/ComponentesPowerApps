@@ -6,7 +6,7 @@ import { t } from './i18n.js';
 import { COR_PADRAO, RAIO_PADRAO, RAIO_MIN, RAIO_MAX, corValida, normalizarCor, normalizarRaio } from './yaml-template.js';
 import { SEPARADORES, SEPARADORES_PADRAO, normalizarSeparadores } from './fx-separadores.js';
 
-export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = true }) {
+export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = true, comSeparadores = true }) {
   let atual = { ...aparencia };
 
   function mudar(parcial) {
@@ -103,7 +103,7 @@ export function criarControlesAparencia({ prefixo, aparencia, aoMudar, comHex = 
       el('label', { class: 'aparencia__rotulo', for: `${prefixo}-raio` }, t('aparencia.cantos')),
       el('div', { class: 'faixa' }, faixa, saida)
     ),
-    el(
+    comSeparadores && el(
       'div',
       { class: 'aparencia__grupo aparencia__grupo--fx' },
       el('span', { class: 'aparencia__rotulo', id: `${prefixo}-fx-rotulo` }, t('formato.titulo')),

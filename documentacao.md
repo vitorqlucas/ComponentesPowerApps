@@ -45,6 +45,7 @@ Usa só o executor de testes nativo do Node (v18+). Não há nada para instalar.
 | Página do componente (dialog) com descrição, "Antes de colar", variáveis, controles e versões, código com realce e cópia | `dialog.js`, `yaml-highlight.js` |
 | Botão **Copiar YAML** (no card e no dialog) com feedback: ícone ✓, "Copiado", borda verde no card e aviso para leitor de tela. Se o navegador bloquear, o código é selecionado e o usuário é orientado a usar Ctrl+C | `clipboard.js`, `app.js` → `copiarComponente` |
 | Link direto para cada componente (`#/c/<id>`) e botão **Copiar link** | `router.js`, `dialog.js` |
+| **Construtor de Formulário** (`#/formulario`): monta formulários com controles modernos (texto simples, múltiplas linhas, numérico, `ModernCombobox@1.1.3` para Dropdown/ComboBox, CheckBox, data, toggle, radio e `ModernAttachments@1.5.0`) agrupados em linhas horizontais `AutoLayout` (`GroupContainer@1.5.0` + `LayoutWrap`) com `FillPortions`, barra superior de estilo global, reordenação e redimensionamento por arraste na prévia, barra rápida contextual, botão informativo `i` (`ModernInformationButton@1.0.3`), prévia Desktop/Tablet/Celular e cópia em YAML | `form-builder-yaml.js`, `form-builder-view.js` |
 | Conversor de SVG para Power Fx: fórmula da Imagem, controle Imagem em YAML ou `<img>` para Texto HTML; troca opcional da cor principal por `varCorSVG`; colar, arrastar ou enviar arquivo de até 200 KB | `svg-converter.js`, `conversor-view.js` |
 | Catálogo de ícones Untitled UI (1.173 ícones em 19 seções do Figma): filtro por seção e busca, ajuste de `Stroke width`, `Size` e cor, inspetor inferior com prévia quadriculada e cópia em SVG ou fórmula Power Apps | `icons.json`, `icons-svg.js`, `icons-view.js` |
 | Tema claro/escuro do site (segue o sistema; a escolha fica salva) | `theme-init.js`, `app.js` → `iniciarTema` |
@@ -73,6 +74,7 @@ index.html
        └─ aplicarRota() a cada hashchange
             ├─ #/            → catálogo (busca/filtros da URL)
             ├─ #/c/<id>      → catálogo + dialog do componente
+            ├─ #/formulario  → construtor de formulário responsivo
             ├─ #/icones      → catálogo de ícones Untitled UI
             └─ #/conversor   → conversor SVG
 ```
@@ -127,6 +129,8 @@ Components_PowerApps/
 | `assets/js/dialog.js` | Monta e controla o `<dialog>` do componente. |
 | `assets/js/svg-converter.js` | Limpeza do SVG (remove scripts, eventos, SMIL perigoso e `javascript:`), cor principal e geração das três saídas. |
 | `assets/js/conversor-view.js` | Liga a tela do conversor: entrada, arquivo, arrastar e soltar, modos, prévia segura e cópia. |
+| `assets/js/form-builder-yaml.js` | Catálogo de campos modernos GA (`ModernText@1.0.2`, `ModernTextInput@1.1.4`, `ModernNumberInput@1.1.3`, `ModernCombobox@1.1.3`, `CheckBox@0.0.30`, `ModernDatePicker@1.0.2`, `ModernToggle@1.0.1`, `ModernRadio@1.0.2`, `ModernAttachments@1.5.0`, `ModernButton@1.0.0`), estilo global dos inputs, `ModernInformationButton@1.0.3` e gerador puro de YAML para formulário em linhas responsivas (`GroupContainer@1.5.0`, `AutoLayout` + `LayoutWrap`), protegendo fórmulas `:`/`#` em bloco `|-`. |
+| `assets/js/form-builder-view.js` | Controla a aba Formulário (`#/formulario`): barra superior de estilo global, paleta arrastável, prévia interativa com arraste para reordenar/redimensionar, barra rápida contextual, balão `i` e cópia do YAML. |
 | `assets/data/icons.json` | 1.173 ícones extraídos da página `Icons` do Figma Untitled UI PRO LITE v8.0, agrupados nas 19 seções originais. |
 | `assets/js/icons-svg.js` | Validação, filtro e serialização pura de ícones para SVG padrão e fórmula Power Fx. |
 | `assets/js/icons-view.js` | Controla a aba Ícones (`#/icones`): carregamento sob demanda, filtros por seção, sliders de `Stroke width`/`Size` e inspetor inferior. |
@@ -260,6 +264,7 @@ A conversão (`fx-separadores.js`) acontece só na cópia e no código exibido; 
 - **Raios e elevação:** escala Untitled UI (`sm` 6 px para badges/tags, `md` 8 px para botões/inputs, `xl` 12 px para cards/blocos de código/modais, `full` 9999 px para chips e selos) com sombras `shadow-xs` a `shadow-2xl` e `shadow-xs-skeuomorphic` nos botões.
 - **Movimento:** abertura do modal e confirmação de cópia. `prefers-reduced-motion` é respeitado.
 - **Logo:** inline no topo, com o wordmark em `currentColor` (funciona nos dois temas) e o símbolo no laranja original `#E76A25`.
+- **Container e espaçamento padrão de páginas:** toda nova vista deve ter sua classe raiz adicionada ao seletor de largura máxima em `assets/css/base.css` (`width: min(100% - 64px, var(--largura)); margin-inline: auto;` e `min(100% - 32px, var(--largura))` abaixo de `760px`) e `padding-block: 48px ...` no topo, garantindo respiro visual abaixo da barra de guias de navegação. Regra também documentada na skill `design-system-untitled` e em `GEMINI.md`.
 
 ---
 
@@ -286,5 +291,5 @@ Controles aplicados (ver `auditoria-seguranca.md`):
 - O campo com validação mostra o erro no texto de ajuda; não usa `ValidationState` do TextInput.
 - O toast não fecha sozinho (é preciso um Timer; ver observações do componente).
 - Os textos de exemplo dentro dos YAMLs e das prévias estão em português nos dois idiomas da interface.
-- O formato PT foi escrito a partir das regras de localidade do Power Fx (decimal `,`, lista `;`, encadeamento `;;`), mas ainda precisa ser confirmado colando num Studio em português.
+- O formato PT foi testado colando no Studio em português e confirmou-se que **o parser YAML do Power Apps Studio sempre espera a sintaxe invariante EN** (`,` para argumentos, `;` para encadear, `.` decimal) e converte automaticamente para `;` / `;;` ao colar no Tree view. Por isso, o Construtor de Formulário gera YAML sempre em formato invariante.
 - Sem repositório git por enquanto: o `git init` não foi executado.

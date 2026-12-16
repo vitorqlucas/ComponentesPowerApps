@@ -12,6 +12,7 @@ import { criarControlesAparencia } from './aparencia.js';
 import { iniciarDialogo, abrirDialogo, fecharDialogo, itemAberto, rerenderizarDialogo, sincronizarAparenciaDialogo } from './dialog.js';
 import { iniciarConversor } from './conversor-view.js';
 import { iniciarIcones, aplicarRotaIcones, focarBuscaIcones, esconderInspetorIcone } from './icons-view.js';
+import { iniciarFormulario } from './form-builder-view.js';
 import * as prefs from './prefs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -45,10 +46,12 @@ const ui = {
   vistaCatalogo: $('vista-catalogo'),
   vistaConversor: $('vista-conversor'),
   vistaIcones: $('vista-icones'),
+  vistaFormulario: $('vista-formulario'),
   tema: $('alternar-tema')
 };
 
 let controleGlobal = null;
+let controladorFormulario = null;
 
 /* ---------- Aparência (cor + raio) ---------- */
 
@@ -64,6 +67,7 @@ function mudarAparencia(nova) {
   aplicarVarsPrevia();
   controleGlobal?.sincronizar(estado.aparencia);
   sincronizarAparenciaDialogo(estado.aparencia);
+  controladorFormulario?.sincronizarAparencia(estado.aparencia);
 }
 
 function montarControleGlobal() {
@@ -231,6 +235,7 @@ function mostrarVista(nome) {
   ui.vistaCatalogo.hidden = nome !== 'catalogo';
   ui.vistaConversor.hidden = nome !== 'conversor';
   ui.vistaIcones.hidden = nome !== 'icones';
+  ui.vistaFormulario.hidden = nome !== 'formulario';
   if (nome !== 'icones') esconderInspetorIcone();
   for (const link of document.querySelectorAll('[data-vista]')) {
     if (link.dataset.vista === nome) link.setAttribute('aria-current', 'page');
@@ -249,6 +254,11 @@ function aplicarRota() {
     fecharDialogo();
     mostrarVista('icones');
     aplicarRotaIcones(rota);
+    return;
+  }
+  if (rota.vista === 'formulario') {
+    fecharDialogo();
+    mostrarVista('formulario');
     return;
   }
   mostrarVista('catalogo');
@@ -382,6 +392,10 @@ async function iniciar() {
   });
   iniciarConversor();
   iniciarIcones();
+  controladorFormulario = iniciarFormulario({
+    obterAparencia: () => estado.aparencia,
+    mudarAparencia
+  });
   window.addEventListener('hashchange', aplicarRota);
 
   try {
