@@ -27,7 +27,7 @@ jobs:
           node-version: '20'
 
       - name: Executar testes
-        run: node --test "tests/*.test.mjs"
+        run: node --test tests/*.test.mjs
 
       - name: Montar artefato de produção
         run: |
