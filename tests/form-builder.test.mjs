@@ -56,9 +56,23 @@ test('gera YAML válido com todos os tipos de campos modernos GA e versões atua
   assert.match(yamlEn, /LayoutDirection: =LayoutDirection\.Vertical/);
   assert.match(yamlEn, /LayoutDirection: =LayoutDirection\.Horizontal/);
   assert.match(yamlEn, /LayoutOverflowY: =LayoutOverflow\.Scroll/);
+  assert.doesNotMatch(yamlEn, /LayoutOverflowX:/);
   assert.match(yamlEn, /LayoutWrap: =true/);
-  assert.match(yamlEn, /PaddingLeft: =4/);
+  assert.match(yamlEn, /PaddingLeft: =0/);
+  assert.match(yamlEn, /PaddingRight: =12/);
   assert.match(yamlEn, /FillPortions: =1/);
+  assert.match(yamlEn, /Width: =If\(Parent\.Width < 700, Parent\.Width,/);
+  assert.match(yamlEn, /Width: =Parent\.Width - 4/);
+  assert.doesNotMatch(
+    yamlEn.split('- ctn_inp_texto_01:')[1].split('- txt_inp_texto_01_Rotulo:')[0],
+    /LayoutMinWidth:/,
+    'bloco do campo não deve ter largura mínima'
+  );
+  assert.match(yamlEn.split('- inp_texto_01:')[1].split('- ctn_Formulario_Linha_2:')[0], /Size: =14/);
+  assert.match(yamlEn.split('- num_numero_03:')[1].split('- ctn_cmb_dropdown_04:')[0], /Size: =14/);
+  assert.match(yamlEn.split('- dtp_data_07:')[1].split('- ctn_tgl_toggle_08:')[0], /Size: =14/);
+  assert.match(yamlEn.split('- rad_radio_09:')[1].split('- ctn_Formulario_Linha_6:')[0], /Size: =14/);
+  assert.match(yamlEn.split('- att_anexos_10:')[1].split('- ctn_Formulario_Acoes:')[0], /LayoutMinWidth: =0/);
   assert.equal(yamlPt, yamlEn, 'YAML do construtor deve manter sintaxe invariante EN mesmo com separadores=pt');
 
   assert.match(yamlEn, /Control: ModernText@1\.0\.2/);
@@ -80,6 +94,11 @@ test('gera YAML válido com todos os tipos de campos modernos GA e versões atua
   assert.match(yamlEn, /ShowFooter: =true/);
   assert.match(yamlEn, /Control: ModernButton@1\.0\.0/);
   assert.match(yamlEn, /Appearance: =ButtonAppearance\.Outline/);
+
+  const blocoEnviar = yamlEn.split('- btn_ctn_Formulario_Enviar:')[1];
+  assert.match(blocoEnviar, /Appearance: =ButtonAppearance\.Primary/);
+  assert.match(blocoEnviar, /Size: =14/);
+  assert.doesNotMatch(blocoEnviar, /^\s*Color:/m);
 });
 
 test('agrupa dois campos de 50% na mesma linha AutoLayout com FillPortions = 1 e aplica estilo global', () => {
@@ -116,6 +135,7 @@ test('agrupa dois campos de 50% na mesma linha AutoLayout com FillPortions = 1 e
   validarEstruturaYaml(yaml);
   assert.match(yaml, /ctn_Formulario_Linha_1:/);
   assert.doesNotMatch(yaml, /ctn_Formulario_Linha_2:/);
+  assert.match(yaml, /FillPortions: =If\(Parent\.Width < 700, 0, 1\)/);
   assert.match(yaml, /txt_inp_Titulo_Rotulo:/);
   assert.doesNotMatch(yaml, /txt_num_Orcamento_Rotulo:/);
   assert.match(yaml, /Font: =Font\.'Segoe UI'/);
@@ -160,7 +180,7 @@ test('gera ModernInformationButton@1.0.3 ao lado da label quando exibirInfo est�
   assert.match(yaml, /Content: \|-\n\s+="Ex\.: nome@empresa\.com #corporativo"/);
   assert.match(yaml, /IconColor: =RGBA\(228,97,15,1\)/);
   assert.match(yaml, /AutoHeight: =true/);
-  assert.match(yaml, /LayoutMinWidth: =80/);
+  assert.match(yaml, /LayoutMinWidth: =0/);
 
   const resumo = resumirControlesFormulario(cfg);
   assert.equal(resumo.campos, 2);

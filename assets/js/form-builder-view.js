@@ -6,7 +6,7 @@ import { t, aoMudarIdioma, idiomaAtual } from './i18n.js';
 import { realcarYaml } from './yaml-highlight.js';
 import { copiarTexto, sinalizarCopia, selecionarConteudo } from './clipboard.js';
 import { criarControlesAparencia } from './aparencia.js';
-import { normalizarCor, normalizarRaio, corValida, derivarCores } from './yaml-template.js';
+import { normalizarCor, normalizarRaio, corValida, derivarCores, contraste } from './yaml-template.js';
 import {
   TIPOS_CAMPO,
   FONTES_POWER_APPS,
@@ -831,12 +831,14 @@ export function iniciarFormulario({ obterAparencia, mudarAparencia }) {
     formBox.append(grade);
 
     if (cfg.exibirBotoes) {
+      const fundoPri = contraste(coresGlobal.base, '#FFFFFF') >= 4.5 ? coresGlobal.base : coresGlobal.escura;
+      const textoPri = contraste(fundoPri, '#FFFFFF') >= contraste(fundoPri, '#171717') ? '#FFFFFF' : '#171717';
       formBox.append(
         el(
           'div',
           { class: 'fb-canvas__acoes', style: { 'font-family': fonteCss } },
           el('span', { class: 'fb-canvas__btn fb-canvas__btn--sec', style: { 'border-radius': raio } }, cfg.textoLimpar || 'Limpar'),
-          el('span', { class: 'fb-canvas__btn fb-canvas__btn--pri', style: { background: coresGlobal.base, color: coresGlobal.texto, 'border-radius': raio } }, cfg.textoEnviar || 'Enviar')
+          el('span', { class: 'fb-canvas__btn fb-canvas__btn--pri', style: { background: fundoPri, color: textoPri, 'border-radius': raio } }, cfg.textoEnviar || 'Enviar')
         )
       );
     }

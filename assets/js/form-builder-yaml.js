@@ -177,7 +177,7 @@ export const TIPOS_CAMPO = {
     padrao: {
       rotulo: 'Documentos comprobatórios',
       largura: '100',
-      altura: 136,
+      altura: 176,
       maxAnexos: 5,
       maxTamanhoMb: 10,
       tiposAceitos: ['.pdf', '.docx', '.png', '.jpg'],
@@ -327,7 +327,7 @@ export function camposExemploFormulario() {
     nomeControle: 'att_Documentos',
     rotulo: 'Anexos de apoio',
     largura: '100',
-    altura: 132
+    altura: 176
   };
   return [c1, c2, c3, c4, c5, c6, c7, c8];
 }
@@ -431,6 +431,12 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     if (comRaio) adicionarRaio();
   };
 
+  const finalizarProps = () => {
+    add('LayoutMinWidth', '0');
+    add('Width', 'Parent.Width - 4');
+    return props;
+  };
+
   // ModernTextInput@1.1.4 (GA): usa Color, Default, Self.Text, Type, Radius* e ValidationState.*
   if (tipo === 'texto' || tipo === 'multilinha') {
     const modo = tipo === 'multilinha'
@@ -453,13 +459,13 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('MaxLength', '-1');
     if (campo.placeholder) add('Placeholder', strFx(campo.placeholder));
     add('Required', campo.obrigatorio ? 'true' : 'false');
-    if (tamFonte !== 14) add('Size', String(tamFonte));
+    add('Size', String(tamFonte));
     add('TriggerOutput', 'TriggerOutput.FocusOut');
     if (modo !== 'SingleLine') add('Type', `TextInputType.${modo}`);
     add('ValidationState', campo.obrigatorio
       ? 'If(IsBlank(Self.Text), ValidationState.Error, ValidationState.None)'
       : 'ValidationState.None');
-    return props;
+    return finalizarProps();
   }
 
   // ModernNumberInput@1.1.3 (GA): usa Appearance.*, Default, DecimalPrecision.*, Radius* e ValidationState.*
@@ -479,11 +485,12 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Max', String(max));
     add('Min', String(min));
     add('Precision', `DecimalPrecision.'${precision}'`);
+    add('Size', String(tamFonte));
     if (step !== 1) add('Step', String(step));
     add('ValidationState', campo.obrigatorio
       ? 'If(IsBlank(Self.Value), ValidationState.Error, ValidationState.None)'
       : 'ValidationState.None');
-    return props;
+    return finalizarProps();
   }
 
   // ModernCombobox@1.1.3 (Dropdown e ComboBox): exige ItemDisplayText: =ThisItem.Value para array de textos
@@ -512,7 +519,7 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Required', campo.obrigatorio ? 'true' : 'false');
     add('SelectMultiple', multi ? 'true' : 'false');
     add('Size', String(tamFonte));
-    return props;
+    return finalizarProps();
   }
 
   // ModernCheckbox@1.0.2 (GA): usa Color, Default, Size e FontWeight
@@ -527,7 +534,7 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Height', String(altura));
     add('Label', strFx(campo.textoInterno || campo.rotulo));
     add('Size', String(tamFonte));
-    return props;
+    return finalizarProps();
   }
 
   // ModernDatePicker@1.0.2 (GA): usa Appearance.Outline, Color, DefaultDate, Radius* e ValidationState.*
@@ -545,11 +552,11 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Format', strFx(campo.formatoData || 'dd/mm/yyyy'));
     add('Height', String(altura));
     if (campo.placeholder) add('Placeholder', strFx(campo.placeholder));
-    if (tamFonte !== 14) add('Size', String(tamFonte));
+    add('Size', String(tamFonte));
     add('ValidationState', campo.obrigatorio
       ? 'If(IsBlank(Self.SelectedDate), ValidationState.Error, ValidationState.None)'
       : 'ValidationState.None');
-    return props;
+    return finalizarProps();
   }
 
   // ModernToggle@1.0.1 (GA): usa Color, Default, Size e FontWeight
@@ -564,7 +571,7 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Height', String(altura));
     add('Label', strFx(campo.textoInterno || campo.rotulo));
     add('Size', String(tamFonte));
-    return props;
+    return finalizarProps();
   }
 
   // ModernRadio@1.0.2 (GA): usa Color, Default: =First(["..."]), Layout e RadioSize
@@ -584,8 +591,8 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     add('Layout', `Layout.${layout}`);
     add('RadioSize', '16');
     if (campo.obrigatorio) add('Required', 'true');
-    if (tamFonte !== 14) add('Size', String(tamFonte));
-    return props;
+    add('Size', String(tamFonte));
+    return finalizarProps();
   }
 
   // ModernAttachments@1.5.0
@@ -601,7 +608,7 @@ function gerarPropriedadesControle(campo, globalEstilo) {
   add('MaxAttachments', String(numeroLimitado(campo.maxAnexos, 1, 50, 5)));
   add('MaxAttachmentSize', String(numeroLimitado(campo.maxTamanhoMb, 1, 100, 10)));
   add('ShowFooter', campo.mostrarRodape !== false ? 'true' : 'false');
-  return props;
+  return finalizarProps();
 }
 
 function agruparEmLinhas(campos, altRotulo, gap) {
@@ -655,7 +662,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
   const fonteGlobal = encontrarFonte(est.fonte);
   const alignObj = ALINHAMENTOS_TEXTO.find((a) => a.id === est.alinhamento) ?? ALINHAMENTOS_TEXTO[0];
   const pesoObj = PESOS_TEXTO.find((p) => p.id === est.espessuraFonte) ?? PESOS_TEXTO[0];
-  const tamLabel = Math.max(12, Math.min(20, numeroLimitado(est.tamanhoFonte, 10, 36, 14)));
+  const tamLabel = numeroLimitado(est.tamanhoFonte, 10, 36, 14);
   const altRotulo = Math.max(24, tamLabel + 10);
 
   const usados = new Set();
@@ -663,6 +670,8 @@ export function gerarYamlBrutoFormulario(config = {}) {
   const campos = Array.isArray(cfg.campos) ? cfg.campos : [];
   const gap = numeroLimitado(cfg.gap, 0, 48, 16);
   const padding = numeroLimitado(cfg.padding, 0, 64, 24);
+  const padHoriz = padding > 8 ? `If(Parent.Width < 700, 8, ${padding})` : String(padding);
+  const padVert = padding > 16 ? `If(Parent.Width < 700, 16, ${padding})` : String(padding);
   const sombra = ['None', 'Light', 'Regular', 'Bold'].includes(cfg.sombra) ? cfg.sombra : 'Light';
 
   const linhas = [
@@ -682,10 +691,10 @@ export function gerarYamlBrutoFormulario(config = {}) {
     ...propYaml(6, 'LayoutGap', String(gap)),
     ...propYaml(6, 'LayoutMinHeight', '240'),
     ...propYaml(6, 'LayoutOverflowY', 'LayoutOverflow.Scroll'),
-    ...propYaml(6, 'PaddingBottom', String(padding)),
-    ...propYaml(6, 'PaddingLeft', String(padding)),
-    ...propYaml(6, 'PaddingRight', String(padding)),
-    ...propYaml(6, 'PaddingTop', String(padding)),
+    ...propYaml(6, 'PaddingBottom', padVert),
+    ...propYaml(6, 'PaddingLeft', padHoriz),
+    ...propYaml(6, 'PaddingRight', padHoriz),
+    ...propYaml(6, 'PaddingTop', padVert),
     ...propYaml(6, 'RadiusBottomLeft', '__RAIO__'),
     ...propYaml(6, 'RadiusBottomRight', '__RAIO__'),
     ...propYaml(6, 'RadiusTopLeft', '__RAIO__'),
@@ -776,10 +785,11 @@ export function gerarYamlBrutoFormulario(config = {}) {
     ...propYaml(12, 'LayoutDirection', 'LayoutDirection.Vertical'),
     ...propYaml(12, 'LayoutGap', String(gap)),
     ...propYaml(12, 'LayoutMinHeight', '120'),
+    ...propYaml(12, 'LayoutMinWidth', '0'),
     ...propYaml(12, 'LayoutOverflowY', 'LayoutOverflow.Scroll'),
     ...propYaml(12, 'PaddingBottom', '4'),
-    ...propYaml(12, 'PaddingLeft', '4'),
-    ...propYaml(12, 'PaddingRight', '4'),
+    ...propYaml(12, 'PaddingLeft', '0'),
+    ...propYaml(12, 'PaddingRight', '12'),
     ...propYaml(12, 'PaddingTop', '4')
   );
 
@@ -793,7 +803,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
       const linha = linhasForm[li];
       const nomeLinha = garantirNomeUnico(`${nomeRaiz}_Linha_${li + 1}`, usados, `ctn_Linha_${li + 1}`);
       const alturaLinha = linha.itens.length > 1
-        ? `If(Parent.Width < ${linha.somaMinW + 16}, ${linha.somaAlt}, ${linha.maxAlt})`
+        ? `If(Parent.Width < ${Math.max(700, linha.somaMinW + 16)}, ${linha.somaAlt}, ${linha.maxAlt})`
         : String(linha.maxAlt);
 
       linhas.push(
@@ -810,6 +820,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
         ...propYaml(18, 'LayoutDirection', 'LayoutDirection.Horizontal'),
         ...propYaml(18, 'LayoutGap', String(gap)),
         ...propYaml(18, 'LayoutMinHeight', String(linha.maxAlt)),
+        ...propYaml(18, 'LayoutMinWidth', '0'),
         ...propYaml(18, 'LayoutWrap', 'true'),
         '                Children:'
       );
@@ -820,10 +831,15 @@ export function gerarYamlBrutoFormulario(config = {}) {
         nomesControlesReset.push(nomeCtrl);
         const nomeBloco = garantirNomeUnico(`ctn_${nomeCtrl}`, usados, `ctn_Campo_${indice + 1}`);
         const linhaCompleta = linha.somaCols >= 12 || larg.fullWidth;
-        const proporcao = linhaCompleta ? String(larg.fillPortions) : '0';
-        const larguraCampo = linhaCompleta
-          ? null
-          : `If(Parent.Width < 520, Parent.Width, (Parent.Width - ${gap * linha.itens.length} - 8) * ${(larg.cols / 12).toFixed(2)})`;
+        const multiLinhaCompleta = linha.somaCols >= 12 && linha.itens.length > 1;
+        const proporcao = multiLinhaCompleta
+          ? `If(Parent.Width < 700, 0, ${larg.fillPortions})`
+          : (linhaCompleta ? String(larg.fillPortions) : '0');
+        const larguraCampo = multiLinhaCompleta
+          ? 'Parent.Width'
+          : (linhaCompleta
+            ? null
+            : `If(Parent.Width < 700, Parent.Width, (Parent.Width - ${gap * linha.itens.length} - 8) * ${(larg.cols / 12).toFixed(2)})`);
 
         linhas.push(
           `                  - ${nomeBloco}:`,
@@ -839,10 +855,9 @@ export function gerarYamlBrutoFormulario(config = {}) {
           ...propYaml(24, 'LayoutDirection', 'LayoutDirection.Vertical'),
           ...propYaml(24, 'LayoutGap', '4'),
           ...propYaml(24, 'LayoutMinHeight', String(altBloco)),
-          ...propYaml(24, 'LayoutMinWidth', String(larg.minWidth)),
           ...propYaml(24, 'PaddingBottom', '4'),
-          ...propYaml(24, 'PaddingLeft', '4'),
-          ...propYaml(24, 'PaddingRight', '4'),
+          ...propYaml(24, 'PaddingLeft', '2'),
+          ...propYaml(24, 'PaddingRight', '2'),
           ...propYaml(24, 'PaddingTop', '4'),
           ...(larguraCampo ? propYaml(24, 'Width', larguraCampo) : []),
           '                      Children:'
@@ -877,7 +892,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
             ...propYaml(36, 'FillPortions', '1'),
             ...(fonteGlobal.fx ? propYaml(36, 'Font', fonteGlobal.fx) : []),
             ...propYaml(36, 'FontWeight', `FontWeight.${pesoObj.id === 'Normal' ? 'Semibold' : pesoObj.id}`),
-            ...propYaml(36, 'LayoutMinWidth', '80'),
+            ...propYaml(36, 'LayoutMinWidth', '0'),
             ...propYaml(36, 'PaddingBottom', '0'),
             ...propYaml(36, 'PaddingLeft', '0'),
             ...propYaml(36, 'PaddingRight', '0'),
@@ -908,7 +923,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
             ...(fonteGlobal.fx ? propYaml(30, 'Font', fonteGlobal.fx) : []),
             ...propYaml(30, 'FontWeight', `FontWeight.${pesoObj.id === 'Normal' ? 'Semibold' : pesoObj.id}`),
             ...propYaml(30, 'Height', String(altRotulo)),
-            ...propYaml(30, 'LayoutMinWidth', '96'),
+            ...propYaml(30, 'LayoutMinWidth', '0'),
             ...propYaml(30, 'PaddingBottom', '0'),
             ...propYaml(30, 'PaddingLeft', '0'),
             ...propYaml(30, 'PaddingRight', '0'),
@@ -962,11 +977,12 @@ export function gerarYamlBrutoFormulario(config = {}) {
       ...propYaml(12, 'DropShadow', 'DropShadow.None'),
       ...propYaml(12, 'Fill', 'Color.Transparent'),
       ...propYaml(12, 'FillPortions', '0'),
-      ...propYaml(12, 'Height', '44'),
+      ...propYaml(12, 'Height', 'If(Parent.Width < 300, 96, 44)'),
       ...propYaml(12, 'LayoutAlignItems', 'LayoutAlignItems.Center'),
       ...propYaml(12, 'LayoutDirection', 'LayoutDirection.Horizontal'),
       ...propYaml(12, 'LayoutGap', '12'),
       ...propYaml(12, 'LayoutJustifyContent', 'LayoutJustifyContent.End'),
+      ...propYaml(12, 'LayoutWrap', 'true'),
       '          Children:',
       `            - ${nomeLimpar}:`,
       '                Control: ModernButton@1.0.0',
@@ -985,6 +1001,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
       ...propYaml(18, 'RadiusBottomRight', '__RAIO__'),
       ...propYaml(18, 'RadiusTopLeft', '__RAIO__'),
       ...propYaml(18, 'RadiusTopRight', '__RAIO__'),
+      ...propYaml(18, 'Size', String(tamLabel)),
       ...propYaml(18, 'Text', strFx(cfg.textoLimpar || 'Limpar')),
       ...propYaml(18, 'VerticalAlign', 'VerticalAlign.Middle'),
       ...propYaml(18, 'Width', '120'),
@@ -994,7 +1011,6 @@ export function gerarYamlBrutoFormulario(config = {}) {
       ...propYaml(18, 'Align', 'Align.Center'),
       ...propYaml(18, 'Appearance', 'ButtonAppearance.Primary'),
       ...propYaml(18, 'BasePaletteColor', '__COR__'),
-      ...propYaml(18, 'Color', '__COR_TEXTO__'),
       ...(fonteGlobal.fx ? propYaml(18, 'Font', fonteGlobal.fx) : []),
       ...propYaml(18, 'Height', '40'),
       ...propYaml(18, 'Icon', '"Send"'),
@@ -1007,6 +1023,7 @@ export function gerarYamlBrutoFormulario(config = {}) {
       ...propYaml(18, 'RadiusBottomRight', '__RAIO__'),
       ...propYaml(18, 'RadiusTopLeft', '__RAIO__'),
       ...propYaml(18, 'RadiusTopRight', '__RAIO__'),
+      ...propYaml(18, 'Size', String(tamLabel)),
       ...propYaml(18, 'Text', strFx(cfg.textoEnviar || 'Enviar')),
       ...propYaml(18, 'VerticalAlign', 'VerticalAlign.Middle'),
       ...propYaml(18, 'Width', '140')
