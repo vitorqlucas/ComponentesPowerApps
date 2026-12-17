@@ -68,7 +68,8 @@ test('gera YAML válido com todos os tipos de campos modernos GA e versões atua
   assert.match(yamlEn, /Precision: =DecimalPrecision\.'0'/);
   assert.match(yamlEn, /Control: ModernCombobox@1\.1\.3/);
   assert.match(yamlEn, /ItemDisplayText: =ThisItem\.Value/);
-  assert.match(yamlEn, /Control: CheckBox@0\.0\.30/);
+  assert.match(yamlEn, /Control: ModernCheckbox@1\.0\.2/);
+  assert.match(yamlEn, /Default: =false/);
   assert.match(yamlEn, /Control: ModernDatePicker@1\.0\.2/);
   assert.match(yamlEn, /DefaultDate: =Today\(\)/);
   assert.match(yamlEn, /Control: ModernToggle@1\.0\.1/);

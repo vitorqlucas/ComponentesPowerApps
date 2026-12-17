@@ -117,7 +117,7 @@ export const TIPOS_CAMPO = {
   checkbox: {
     tipo: 'checkbox',
     prefixo: 'chk',
-    controle: 'CheckBox@0.0.30',
+    controle: 'ModernCheckbox@1.0.2',
     nome: { pt: 'Caixa de marcação (CheckBox)', en: 'Check box' },
     padrao: {
       rotulo: 'Confirmação',
@@ -515,17 +515,18 @@ function gerarPropriedadesControle(campo, globalEstilo) {
     return props;
   }
 
+  // ModernCheckbox@1.0.2 (GA): usa Color, Default, Size e FontWeight
   if (tipo === 'checkbox') {
     add('AccessibleLabel', acessivel);
     add('AlignInContainer', 'AlignInContainer.Stretch');
     add('BasePaletteColor', '__COR__');
-    add('Checked', campo.marcado ? 'true' : 'false');
+    add('Color', corTexto);
+    add('Default', campo.marcado ? 'true' : 'false');
     if (fonte.fx) add('Font', fonte.fx);
-    add('FontColor', corTexto);
-    add('FontSize', String(tamFonte));
     add('FontWeight', `FontWeight.${pesoObj.id}`);
     add('Height', String(altura));
     add('Label', strFx(campo.textoInterno || campo.rotulo));
+    add('Size', String(tamFonte));
     return props;
   }
 
