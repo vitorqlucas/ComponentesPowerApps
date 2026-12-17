@@ -82,9 +82,9 @@
 }
 
 .pv-botao--primario {
-  background: var(--pv-acento);
+  background: var(--pv-acento-forte);
   border-color: rgba(0, 0, 0, 0.14);
-  color: var(--pv-sobre-acento);
+  color: #FFFFFF;
   box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.06), inset 0 -0.15em 0 rgba(0, 0, 0, 0.08);
 }
 

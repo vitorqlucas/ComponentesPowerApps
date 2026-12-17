@@ -6,10 +6,10 @@
 import { aplicarTokens, normalizarCor, corValida, rgbaFx } from './yaml-template.js';
 
 export const FONTES_POWER_APPS = [
-  { id: 'tema', rotulo: { pt: 'Tema do app (padrão)', en: 'App theme (default)' }, fx: '' },
+  { id: 'arial', rotulo: { pt: 'Arial (padrão)', en: 'Arial (default)' }, fx: 'Font.Arial' },
+  { id: 'tema', rotulo: { pt: 'Tema do app', en: 'App theme' }, fx: '' },
   { id: 'segoe', rotulo: { pt: 'Segoe UI', en: 'Segoe UI' }, fx: "Font.'Segoe UI'" },
   { id: 'opensans', rotulo: { pt: 'Open Sans', en: 'Open Sans' }, fx: "Font.'Open Sans'" },
-  { id: 'arial', rotulo: { pt: 'Arial', en: 'Arial' }, fx: 'Font.Arial' },
   { id: 'lato', rotulo: { pt: 'Lato', en: 'Lato' }, fx: 'Font.Lato' },
   { id: 'verdana', rotulo: { pt: 'Verdana', en: 'Verdana' }, fx: 'Font.Verdana' }
 ];
@@ -188,7 +188,7 @@ export const TIPOS_CAMPO = {
 
 export function estiloGlobalPadrao() {
   return {
-    fonte: 'tema',
+    fonte: 'arial',
     tamanhoFonte: 14,
     alinhamento: 'Left',
     corTextoHex: '#171717',
@@ -337,7 +337,7 @@ export function encontrarLargura(id) {
 }
 
 export function encontrarFonte(id) {
-  return FONTES_POWER_APPS.find((f) => f.id === id) ?? FONTES_POWER_APPS[0];
+  return FONTES_POWER_APPS.find((f) => f.id === id) ?? FONTES_POWER_APPS.find((f) => f.id === 'arial') ?? FONTES_POWER_APPS[0];
 }
 
 export function sanitizarIdentificador(texto, reserva = 'ctrl_Campo') {

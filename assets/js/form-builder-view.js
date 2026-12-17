@@ -363,7 +363,7 @@ export function iniciarFormulario({ obterAparencia, mudarAparencia }) {
     const est = estado.config.estiloGlobal;
     const cores = derivarCores(aparencia.cor);
     const raio = `${normalizarRaio(aparencia.raio)}px`;
-    const fonteCss = FONTES_CSS[est.fonte] ?? FONTES_CSS.tema;
+    const fonteCss = FONTES_CSS[est.fonte] ?? FONTES_CSS.arial;
     const tamCss = `${est.tamanhoFonte}px`;
     const alignCss = ALIN_CSS[est.alinhamento] ?? 'left';
     const pesoCss = PESO_CSS[est.espessuraFonte] ?? '400';
@@ -658,7 +658,7 @@ export function iniciarFormulario({ obterAparencia, mudarAparencia }) {
     const raio = `${normalizarRaio(aparencia.raio)}px`;
     const fundo = corValida(cfg.fundoHex) ? normalizarCor(cfg.fundoHex) : '#FFFFFF';
     const borda = corValida(cfg.bordaHex) ? normalizarCor(cfg.bordaHex) : '#E5E5E5';
-    const fonteCss = FONTES_CSS[est.fonte] ?? FONTES_CSS.tema;
+    const fonteCss = FONTES_CSS[est.fonte] ?? FONTES_CSS.arial;
     const pesoLabel = PESO_CSS[est.espessuraFonte === 'Normal' ? 'Semibold' : est.espessuraFonte] ?? '600';
     const tamLabel = Math.max(12, Math.min(20, Number(est.tamanhoFonte) || 14));
 

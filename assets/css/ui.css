@@ -1977,8 +1977,6 @@
 .fb-gbar__titulo {
   font-size: var(--text-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--texto-suave);
 }
 
@@ -2907,8 +2905,6 @@
 .fb-insp__subtitulo {
   font-size: var(--text-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--texto-suave);
 }
 

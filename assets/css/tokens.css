@@ -6,7 +6,7 @@
    - texto #171717 (Neutral/900) sobre #FAFAFA ≈ 17,2:1
    - texto suave #525252 (Neutral/600) sobre #FFFFFF ≈ 7,8:1
    - brand-700 #B04708 com texto branco ≈ 5,6:1 (botão primário claro)
-   - brand-500 #E4610F com texto #171717 ≈ 5,0:1 (botão primário escuro)
+   - brand-500 #E4610F com texto branco ≈ 3,5:1 (botão primário escuro)
    - #E4610F sobre branco ≈ 3,5:1 → elementos gráficos, bordas ativas e focus-ring
    ========================================================= */
 
@@ -230,7 +230,7 @@
   --botao-fundo: var(--brand-500);
   --botao-fundo-hover: var(--brand-400);
   --botao-borda: rgba(255, 255, 255, 0.16);
-  --botao-texto: var(--neutral-950);
+  --botao-texto: var(--base-white);
   --invertido-fundo: var(--neutral-100);
   --invertido-texto: var(--neutral-900);
   --foco: var(--brand-400);

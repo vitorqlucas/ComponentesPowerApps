@@ -45,6 +45,7 @@ function validarEstruturaYaml(yaml) {
 
 test('gera YAML válido com todos os tipos de campos modernos GA e versões atualizadas', () => {
   const cfg = configFormularioPadrao();
+  assert.equal(cfg.estiloGlobal.fonte, 'arial');
   cfg.campos = Object.keys(TIPOS_CAMPO).map((tipo, i) => criarCampoFormulario(tipo, i + 1));
 
   const yamlEn = gerarYamlFormulario(cfg, { cor: '#E4610F', raio: 8, separadores: 'en' });
@@ -52,6 +53,7 @@ test('gera YAML válido com todos os tipos de campos modernos GA e versões atua
 
   validarEstruturaYaml(yamlEn);
   validarEstruturaYaml(yamlPt);
+  assert.match(yamlEn, /Font: =Font\.Arial/);
 
   assert.match(yamlEn, /LayoutDirection: =LayoutDirection\.Vertical/);
   assert.match(yamlEn, /LayoutDirection: =LayoutDirection\.Horizontal/);
